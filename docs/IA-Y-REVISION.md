@@ -48,3 +48,15 @@ El envío exige consentimiento explícito para los archivos seleccionados. Se re
 La integración con APIs reales necesita una clave, modelo y saldo válidos del propietario. Las pruebas de desarrollo no consumen APIs ni envían contenido real. Una cuenta de ChatGPT, Claude o Gemini de uso personal no implica que haya saldo para su API.
 
 Contratos consultados: [OpenAI Responses](https://developers.openai.com/api/reference/resources/responses/methods/create), [Claude Messages](https://platform.claude.com/docs/en/api/messages/create), [Gemini generateContent](https://aistudio.google.com/api-reference/generate-content). Endpoints HTTPS fijos, sin redirecciones y con verificación TLS.
+
+## Chat conversacional integrado
+
+Desde el proyecto o IA y revisión se puede abrir **Chat IA**. En los editores visuales nativo/importado aparece también un botón Chat IA que abre un panel lateral sin abandonar el lienzo. Guarda antes los cambios del editor. El chat y el editor tienen formularios independientes; aceptar una propuesta se hace en su revisión y después hay que recargar el editor para ver el borrador nuevo. Las comprobaciones existentes de versiones evitan sobrescribirlo desde un lienzo antiguo.
+
+Cada conversación pertenece a un usuario y sitio, persiste al cerrar/reabrir y permite respuestas informativas sin generar cambios. En el siguiente mensaje se conservan proveedor y selección de archivos, y se envían hasta 20 mensajes recientes / 40 KB junto al contexto de hasta 8 archivos / 180 KB. Cada envío pide consentimiento; al cambiar de proveedor, esa conversación reciente también se envía al proveedor elegido. El historial completo queda privado en LandiCy, no en una conversación remota del proveedor.
+
+Si una propuesta anterior sigue pendiente y corresponde al borrador actual, su contenido se usa como punto de partida para ajustes posteriores, conservando sus otros cambios en los archivos seleccionados. La propuesta nueva se calcula contra el borrador real para que pueda aplicarse una vez. Si el borrador cambió, el contexto usa el estado actual y avisa al modelo de que la propuesta anterior está obsoleta. Los archivos excluidos de la nueva selección no se envían ni se incorporan a la nueva propuesta. Las propuestas anteriores se conservan en el historial.
+
+Límites: 50 intercambios por conversación y 100 conversaciones por usuario/sitio. El contexto de API es reciente, no memoria ilimitada. Las cuotas diarias existentes se comparten con las solicitudes de IA anteriores; errores de proveedor también consumen un intento. Las respuestas de error no exponen diagnósticos crudos ni claves. La conversación no aplica ni publica cambios: cada respuesta con cambios enlaza a las diferencias, aceptación al borrador, revisión del superadministrador y confirmación de publicación existentes.
+
+El chat solo se instala en el administrador de LandiCy. No agrega un bot de atención a visitantes a las páginas públicas ni añade scripts a sus exportaciones. Las pruebas de conversación y navegador usan transportes simulados y datos sintéticos, sin consumo real de APIs.

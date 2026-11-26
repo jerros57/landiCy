@@ -252,16 +252,17 @@ try {
         Views::end(); exit;
     }
 
-    if (in_array($action, ['ai','ai-preview','ai-history','site-settings','live-copy','publish-review', 'live-site', 'deploy-confirm', 'deploy-rollback', 'draft-trash', 'draft-restore', 'import-live', 'import-visual', 'pages', 'site', 'edit', 'preview', 'publish', 'download', 'scan', 'source', 'code', 'new-page', 'delete-page', 'media-library', 'media', 'import-file', 'import-code'], true)) {
+    if (in_array($action, ['ai-chat','ai','ai-preview','ai-history','site-settings','live-copy','publish-review', 'live-site', 'deploy-confirm', 'deploy-rollback', 'draft-trash', 'draft-restore', 'import-live', 'import-visual', 'pages', 'site', 'edit', 'preview', 'publish', 'download', 'scan', 'source', 'code', 'new-page', 'delete-page', 'media-library', 'media', 'import-file', 'import-code'], true)) {
         $siteId = (int) ($_GET['id'] ?? 0);
         $site = site_or_404($siteId, $user);
-        if($post&&!($action==='ai'&&($_POST['operation']??'')==='generate')){$siteMutationLock=DraftTrash::projectLock(config()['storage'],$siteId);$site=site_or_404($siteId,$user);}
+        if($post&&!(($action==='ai'&&($_POST['operation']??'')==='generate'||$action==='ai-chat'))){$siteMutationLock=DraftTrash::projectLock(config()['storage'],$siteId);$site=site_or_404($siteId,$user);}
         $page = site_page($siteId);
         if(DraftTrash::contains(config()['storage'],$siteId)&&!in_array($action,['draft-trash','draft-restore'],true)){http_response_code(410);Views::error('Borrador en la papelera','Restaura el proyecto desde la papelera para volver a editarlo.',$user);exit;}
     }
 
     
     if($post&&isset($siteId,$site))\LandiCy\ReviewWorkflow::watch(config()['storage'],$site,query('SELECT * FROM pages WHERE site_id=? ORDER BY id',[$siteId])->fetchAll(),$user,$action);
+    if($action==='ai-chat')\LandiCy\AiChatUI::handle($site,$user,$post);
     if(in_array($action,['ai','ai-preview','ai-history'],true))\LandiCy\AiUI::handle($action,$site,$user,$post);
 
     if($action==='site-settings')\LandiCy\SiteIdentity::handle($site,$user,$post);
@@ -424,7 +425,7 @@ try {
         if($user['role']==='superadmin')echo '<p><a class="button" href="?action=site-settings&amp;id='.$siteId.'">Cambiar nombre</a> <a class="button" href="?action=draft-trash&amp;id='.$siteId.'">Borrar borrador…</a></p>';
         echo '<p><strong>Borrador:</strong> v' . (int) $page['draft_version'] . ' · <strong>Publicado:</strong> v' . (int) $page['published_version'] . '</p>';
         echo '<div class="actions"><a class="primary button" href="?action=edit&id=' . $siteId . '">Editar bloques</a>';
-        echo '<a class="button primary" href="?action=ai&amp;id='.$siteId.'">IA y revisión</a>';
+        echo '<a class="button primary" href="?action=ai&amp;id='.$siteId.'">IA y revisión</a><a class="button" href="?action=ai-chat&amp;id='.$siteId.'">Chat IA</a>';
         echo '<a class="button" href="?action=code&id=' . $siteId . '">Analizar código</a>';
         echo '<a class="button" target="_blank" rel="noopener" href="?action=preview&id=' . $siteId . '">Vista previa</a>';
         if (can_publish($site)) {

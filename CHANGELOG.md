@@ -1,3 +1,10 @@
+# Chat conversacional — v0.6.8
+
+- Conversaciones privadas por usuario y sitio, historial y respuestas sin cambios obligatorios.
+- Panel lateral en los editores y ajustes sucesivos de propuestas pendientes.
+- Contexto reciente limitado, consentimiento por envío, cuotas y auditoría existentes.
+- Sin cambios en las webs públicas ni migraciones de tablas.
+
 # Módulo IA y revisión — v0.6.8
 
 - Proveedores OpenAI, Claude y Gemini con claves cifradas y permisos/cuotas por sitio y usuario.
