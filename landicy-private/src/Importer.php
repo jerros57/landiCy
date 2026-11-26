@@ -58,6 +58,17 @@ final class Importer {
         $walk($base,'',0);
         return self::stage($storage,$owner,$files);
     }
+    /** Copy only explicitly verified public files, never walk the shared document root. */
+    public static function prepareSelectedDirectory(string $storage,int $owner,string $root,array $paths):array {
+        if(!$paths||count($paths)>self::MAX_FILES)throw new InvalidArgumentException('Lista de origen inválida.');
+        $base=realpath($root);if(!$base||is_link($root))throw new InvalidArgumentException('Origen no disponible.');$files=[];
+        foreach($paths as $path){if(!is_string($path)||!self::safePath($path))throw new InvalidArgumentException('Archivo de origen no admitido.');
+            $source=$base;foreach(explode('/',$path) as $part){$source.='/'.$part;if(is_link($source))throw new InvalidArgumentException('Origen con enlace simbólico.');}
+            if(!is_file($source)||filesize($source)>5242880)throw new InvalidArgumentException('Archivo de origen ausente o demasiado grande.');
+            $data=file_get_contents($source);if($data===false)throw new RuntimeException('No se pudo leer el origen.');$files[$path]=$data;self::limits($files);
+        }
+        return self::stage($storage,$owner,$files);
+    }
     public static function prepareZip(string $storage,int $owner,string $file): array {
         if (!is_file($file) || filesize($file)>15728640) throw new InvalidArgumentException('ZIP máximo 15 MB.');
         $z=new ZipArchive();

@@ -1,4 +1,4 @@
-# LandiCy v0.6.4
+# LandiCy v0.6.5
 
 ScriptPreview conserva los recursos HTML del snapshot sin duplicar sus bitmaps y sandbox-preview.js expande los componentes y CSS locales bajo demanda. El resolvedor comprueba origen, acción e ID en URLs del proxy privado. Las variantes explícitas del logo se aplican al cambiar el tema y después de mutaciones heredadas.
 
@@ -10,4 +10,10 @@ Se conserva sandbox allow-scripts con origen opaco, CSP con nonce, imágenes/fue
 
 Canvas normaliza el destino de secciones al nivel de sus hermanos y rechaza destinos internos o inválidos. Los adaptadores diferencian las filas completas del creador y los bloques individuales. Las filas se insertan respecto al grupo completo de destino. Un drop inválido no añade márgenes. La limpieza del gesto también se ejecuta con Escape, pointercancel y lostpointercapture. ui-canvas.cjs añade regresiones para estructura, historial y cancelaciones repetidas.
 
-Esta corrección queda en Git local y pendiente de instalación; no se modificaron hosting, datos ni borradores reales en esta revisión. Los paquetes v0.6.4 ya instalados pertenecen a la revisión anterior y no incluyen estos ajustes nuevos.
+Esta corrección queda en Git local y pendiente de instalación; no se modificaron hosting, datos ni borradores reales en esta revisión. Los paquetes v0.6.5 ya instalados pertenecen a la revisión anterior y no incluyen estos ajustes nuevos.
+
+## Publicación verificada
+
+Deployment aplica una lista explícita de archivos, con revisión privada inmutable, hashes de origen y destino, confirmación nominativa, bloqueo global de publicaciones, respaldo previo comprobado, sustitución atómica por archivo y rollback de cambios parciales. No interpreta rutas o dominios del formulario como destinos. PublicationUI exige superadministrador, CSRF y permisos del proyecto. Builder usa deployment-builds para revisar sin sobrescribir el ZIP compilado anterior. Sitio en línea crea copias mediante Importer::prepareSelectedDirectory, sin recorrer una raíz compartida.
+
+Límites: instalación por archivo, no transacción de todo el sitio. Conserva recursos públicos antiguos; no elimina rutas que el nuevo paquete deja de usar. No reproduce backend ni ejecuta scripts originales no aprobados. El respaldo abarca todos los archivos afectados, no servicios externos o SQL del sitio público. Nuevas rutas requieren autorización explícita en la configuración privada.

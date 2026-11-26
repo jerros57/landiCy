@@ -4,3 +4,6 @@
 /tests/browser-fixtures/
 /dist/
 *.log
+
+/landicy-private/publish-targets.php
+/landicy-private/scan-roots.php

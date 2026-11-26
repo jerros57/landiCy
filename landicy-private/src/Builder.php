@@ -466,11 +466,11 @@ HTML;
 
     /** Compilación estática multipágina. Las imágenes HTTPS remotas permanecen enlazadas. */
     public static function runtimeJs():string { $path=dirname(__DIR__,2).'/public_html/landicy-admin/assets/site-runtime.js';if(!is_file($path))throw new RuntimeException('Runtime de exportación ausente.');return (string)file_get_contents($path); }
-    public static function publishPages(array $site, array $pages, string $storage): string {
+    public static function publishPages(array $site, array $pages, string $storage, bool $candidate=false): string {
         if (!$pages || count($pages) > 100) throw new InvalidArgumentException('Sitio sin páginas o con más de 100 páginas.');
         $slug = (string)$site['slug'];
         if (!preg_match('/^[a-z0-9](?:[a-z0-9-]{0,58}[a-z0-9])?$/D', $slug)) throw new InvalidArgumentException('Slug de sitio inválido.');
-        $base = rtrim($storage, '/') . '/exports';
+        $base = rtrim($storage, '/') . ($candidate ? '/deployment-builds' : '/exports');
         if (!is_dir($base) && !mkdir($base, 0700, true) && !is_dir($base)) throw new RuntimeException('No se pudo crear exports');
         $temp = $base . '/.' . $slug . '-' . bin2hex(random_bytes(8));
         foreach ([$temp, "$temp/css", "$temp/js", "$temp/data", "$temp/assets", "$temp/img"] as $dir) {

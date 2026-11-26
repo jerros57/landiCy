@@ -29,10 +29,10 @@ if (($_GET['action'] ?? '') === 'source-download') {
     $method=(string)($_SERVER['REQUEST_METHOD']??'GET');
     if (!in_array($method,['GET','HEAD'],true)) {http_response_code(405);header('Allow: GET, HEAD');exit('Método no permitido.');}
     $directory=dirname(__DIR__,2).'/landicy-private/source-packages';
-    $archive=$directory.'/LandiCy_codigo_fuente_v0.6.4_AGPL.zip';
+    $archive=$directory.'/LandiCy_codigo_fuente_v0.6.5_AGPL.zip';
     if (is_link($directory)||is_link($archive)||!is_file($archive)||!is_readable($archive)) {http_response_code(404);exit('Fuente no disponible.');}
     header('Content-Type: application/zip');
-    header('Content-Disposition: attachment; filename="LandiCy_codigo_fuente_v0.6.4_AGPL.zip"');
+    header('Content-Disposition: attachment; filename="LandiCy_codigo_fuente_v0.6.5_AGPL.zip"');
     header('Content-Length: '.filesize($archive));
     if ($method==='GET') readfile($archive);
     exit;
@@ -247,7 +247,7 @@ try {
         Views::end(); exit;
     }
 
-    if (in_array($action, ['draft-trash', 'draft-restore', 'import-live', 'import-visual', 'pages', 'site', 'edit', 'preview', 'publish', 'download', 'scan', 'source', 'code', 'new-page', 'delete-page', 'media-library', 'media', 'import-file', 'import-code'], true)) {
+    if (in_array($action, ['live-copy','publish-review', 'live-site', 'deploy-confirm', 'deploy-rollback', 'draft-trash', 'draft-restore', 'import-live', 'import-visual', 'pages', 'site', 'edit', 'preview', 'publish', 'download', 'scan', 'source', 'code', 'new-page', 'delete-page', 'media-library', 'media', 'import-file', 'import-code'], true)) {
         $siteId = (int) ($_GET['id'] ?? 0);
         $site = site_or_404($siteId, $user);
         $page = site_page($siteId);
@@ -255,6 +255,8 @@ try {
     }
 
     
+    if(in_array($action,['live-copy','publish-review','live-site','deploy-confirm','deploy-rollback'],true))\LandiCy\PublicationUI::handle($action,$site,$user,$post);
+
     if(in_array($action,['draft-trash','draft-restore'],true)){
         $restore=$action==='draft-restore';if($post){$draftLock=DraftTrash::projectLock(config()['storage'],$siteId);$site=site_or_404($siteId,$user);}$trashed=DraftTrash::contains(config()['storage'],$siteId);
         $draftPages=query('SELECT id,draft_version,published_version FROM pages WHERE site_id=? ORDER BY id',[$siteId])->fetchAll();
@@ -290,7 +292,7 @@ try {
         \LandiCy\EditorChrome::imported($site,$manifest,$path,$versions);
         $images=array_values(array_filter($manifest['files'],static fn($p)=>preg_match('/\.(png|jpe?g|gif|webp)$/iD',$p)));
         echo '<details class="imported-upload" id="imported-upload"><summary>Añadir imagen a la copia</summary><form method="post" enctype="multipart/form-data">'.csrf_field().'<input type="hidden" name="operation" value="upload"><label>JPEG, PNG, WebP o GIF, máximo 5 MB<input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" required></label><button>Añadir imagen</button></form></details>';
-        echo '<script id="imported-model" type="application/json">'.json_encode(['site'=>$siteId,'path'=>$path,'images'=>$images,'pages'=>$manifest['pages']],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_THROW_ON_ERROR).'</script><script src="assets/imported-editor.js?v=064" defer></script>';
+        echo '<script id="imported-model" type="application/json">'.json_encode(['site'=>$siteId,'path'=>$path,'images'=>$images,'pages'=>$manifest['pages']],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_THROW_ON_ERROR).'</script><script src="assets/imported-editor.js?v=065" defer></script>';
         Views::end();exit;
     }
 
@@ -414,7 +416,7 @@ try {
         echo '<a class="button" href="?action=code&id=' . $siteId . '">Analizar código</a>';
         echo '<a class="button" target="_blank" rel="noopener" href="?action=preview&id=' . $siteId . '">Vista previa</a>';
         if (can_publish($site)) {
-            echo '<form method="post" action="?action=publish&id=' . $siteId . '">' . csrf_field() . '<button class="success">Aprobar y compilar</button></form>';
+            echo '<a class="button success" href="?action=publish-review&amp;id='.$siteId.'">Revisar y publicar…</a> <a class="button" href="?action=live-site&amp;id='.$siteId.'">Sitio en línea</a>';
         }
         if (can_publish($site) && $page['published_version'] > 0) echo '<a class="button" href="?action=download&id=' . $siteId . '">Descargar ZIP publicado</a>';
         echo '</div></div>';
@@ -621,7 +623,7 @@ try {
         echo '<script id="site-title" type="application/json">' . json_encode((string)$site['name'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) . '</script>';
         echo '<script id="site-media" type="application/json">' . json_encode($media, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) . '</script>';
         echo '<script id="site-id" type="application/json">' . (int)$siteId . '</script>';
-        echo '<script src="assets/editor.js?v=064" defer></script>';
+        echo '<script src="assets/editor.js?v=065" defer></script>';
         Views::end(); exit;
     }
 
@@ -653,7 +655,8 @@ try {
         if ($user['role'] !== 'superadmin') { http_response_code(403); exit('Solo superadministradores.'); }
         if ($page['published_version'] < 1) throw new RuntimeException('Publica primero.');
         if (!class_exists(ZipArchive::class)) throw new RuntimeException('Necesitas la extensión PHP zip para descargar.');
-        $folder = rtrim(config()['storage'], '/') . '/exports/' . $site['slug'];
+        $publishedVersions=array_column(query('SELECT id,published_version FROM pages WHERE site_id=? ORDER BY id',[$siteId])->fetchAll(),'published_version','id');
+        $folder = \LandiCy\Deployment::publishedExport(config()['storage'],$siteId,$publishedVersions) ?? rtrim(config()['storage'], '/') . '/exports/' . $site['slug'];
         if (!is_dir($folder)) throw new RuntimeException('No existe el paquete exportado.');
         $temporary = tempnam(sys_get_temp_dir(), 'landicy_');
         if ($temporary === false) throw new RuntimeException('No se pudo crear el ZIP temporal.');

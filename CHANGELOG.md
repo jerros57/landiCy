@@ -1,10 +1,19 @@
-# Pendiente — usabilidad del editor (2026-11-25)
+# v0.6.5 — 2026-11-25
+
+- Revisar y publicar separa compilación privada de publicación en un dominio verificado.
+- Confirmación por dominio, resumen de reemplazos, archivos nuevos y advertencias.
+- Registro privado por proyecto, respaldo verificado y recuperación con confirmación.
+- Sitio en línea permite abrir la web actual y crear una copia editable desde archivos públicos explícitamente verificados.
+- Destinos vinculados al proyecto y lista exacta de archivos; sin destinos recibidos del navegador ni cambios de hosting o SQL del sitio público.
+- Integra los ajustes de movimiento ya probados localmente. Sin migración SQL.
+
+## Usabilidad del editor
 
 - Secciones completas se reordenan como hermanas, sin anidarse accidentalmente al soltarlas sobre un texto.
 - Soltar fuera de un destino válido conserva la posición y los márgenes originales.
 - Cancelar con Escape o perder la captura del puntero retira los eventos del gesto; desaparecen las guías y la línea de destino obsoleta.
 - Filas del creador se insertan antes o después del grupo completo de destino.
-- Seis regresiones adicionales de navegador, además de la suite de vista previa. Corrección local pendiente de despliegue; la versión instalada continúa en 0.6.4.
+- Seis regresiones adicionales de navegador, además de la suite de vista previa. Incluido en esta revisión.
 
 # v0.6.4 — 2026-11-24
 
