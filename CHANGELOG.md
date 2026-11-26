@@ -1,3 +1,11 @@
+# v0.6.7 — 2026-11-25
+
+- Centro de publicación: el superadministrador elige proyecto activo y dominio verificado, sin vincular cada copia manualmente en el hosting.
+- Selector de proyecto y destino también en la revisión de publicación. Se mantienen confirmación, respaldo y detección de cambios posteriores.
+- Cambiar nombre desde el panel y la gestión de cada proyecto, con validación de texto y protección contra cambios simultáneos.
+- Nuevos recursos solo en espacios aprobados y sin colisionar con archivos ajenos; registro privado de archivos publicados para futuras revisiones. Los destinos históricos permanecen disponibles para recuperación.
+- Sin migraciones SQL ni publicación automática de sitios.
+
 # v0.6.6 — 2026-11-25
 
 - Interlineado admite coma y punto decimal, sin validación entera que bloquee el guardado.

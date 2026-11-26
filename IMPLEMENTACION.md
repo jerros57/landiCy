@@ -1,4 +1,4 @@
-# LandiCy v0.6.6
+# LandiCy v0.6.7
 
 ScriptPreview conserva los recursos HTML del snapshot sin duplicar sus bitmaps y sandbox-preview.js expande los componentes y CSS locales bajo demanda. El resolvedor comprueba origen, acción e ID en URLs del proxy privado. Las variantes explícitas del logo se aplican al cambiar el tema y después de mutaciones heredadas.
 
@@ -21,3 +21,9 @@ Límites: instalación por archivo, no transacción de todo el sitio. Conserva r
 ## Interlineado v0.6.6
 
 El control importado usa inputMode decimal y normaliza coma o punto a un multiplicador CSS válido. Lee line-height/font-size calculados sin modificar el nodo al seleccionarlo. Rechaza valores incompletos, no finitos o fuera de 0–10 (extremo 0 excluido), conserva el último estilo válido y permite retirar la excepción local vaciando el campo.
+
+## Proyecto elegible y nombre (v0.6.7)
+
+PublicationDestinations conserva todas las claves de destino para revisiones y recuperación anteriores, y presenta dominios únicos para elegir un proyecto. Deployment mantiene las comprobaciones de hashes y registra rutas publicadas en publication-ownership, por raíz y dominio, para permitir revisarlas desde otro proyecto. Una ruta nueva necesita permiso explícito de carpeta/página/imagen y ausencia de colisión; nunca se recorre ni reemplaza toda la raíz.
+
+SiteIdentity valida nombres Unicode de 2–120 caracteres y bloquea controles. La escritura SQL es parametrizada y condicional al nombre anterior, con token de estado, bloqueo de proyecto y CSRF. No cambia slug, dominio, páginas, cabeceras o publicaciones.

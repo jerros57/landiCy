@@ -8,7 +8,7 @@ $taskRelease=Get-Content -LiteralPath (Join-Path $taskRoot 'release-files.json')
 $taskManifest=Get-Content -LiteralPath (Join-Path $taskRoot 'MANIFEST.json') -Raw | ConvertFrom-Json
 New-Item -ItemType Directory -Path $OutputDirectory -Force | Out-Null
 foreach($taskKind in @('source','update')){
-    $taskName=if($taskKind -eq 'source'){'LandiCy_codigo_fuente_v0.6.6_AGPL.zip'}else{'LandiCy_actualizacion_v0.6.6.zip'}
+    $taskName=if($taskKind -eq 'source'){'LandiCy_codigo_fuente_v0.6.7_AGPL.zip'}else{'LandiCy_actualizacion_v0.6.7.zip'}
     $taskTarget=Join-Path $OutputDirectory $taskName
     if(Test-Path -LiteralPath $taskTarget){throw "El paquete ya existe: $taskTarget"}
     $taskZip=[IO.Compression.ZipFile]::Open($taskTarget,[IO.Compression.ZipArchiveMode]::Create)
@@ -24,5 +24,5 @@ foreach($taskKind in @('source','update')){
     try{if($taskCheck.Entries.Count -ne $taskRelease.$taskKind.Count){throw 'Número de entradas distinto'};foreach($taskEntry in $taskCheck.Entries){if($taskEntry.FullName -notin $taskRelease.$taskKind){throw 'Entrada inesperada'}}}finally{$taskCheck.Dispose()}
     Write-Output "$taskName validado"
 }
-$taskChecksums=Get-ChildItem -LiteralPath $OutputDirectory -Filter '*v0.6.6*.zip' | ForEach-Object { '{0}  {1}' -f (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(),$_.Name }
-[IO.File]::WriteAllText((Join-Path $OutputDirectory 'SHA256SUMS-v0.6.6.txt'),(($taskChecksums -join "`n")+"`n"),[Text.Encoding]::ASCII)
+$taskChecksums=Get-ChildItem -LiteralPath $OutputDirectory -Filter '*v0.6.7*.zip' | ForEach-Object { '{0}  {1}' -f (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(),$_.Name }
+[IO.File]::WriteAllText((Join-Path $OutputDirectory 'SHA256SUMS-v0.6.7.txt'),(($taskChecksums -join "`n")+"`n"),[Text.Encoding]::ASCII)

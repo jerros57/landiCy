@@ -72,8 +72,7 @@ final class Deployment {
     }
     public static function prepare(string $storage,int $site,int $actor,string $key,array $target,string $candidate,array $versions=[]):array {
         $files=self::inventory($candidate);$changes=[];
-        foreach($files as $path=>$hash){if(!in_array($path,$target['files'],true))throw new RuntimeException('El destino no autoriza este archivo: '.$path.'. Requiere verificar su pertenencia antes de publicar.');
-            $dest=self::path($target['root'],$path);$before=self::hash($dest);$changes[$path]=['before'=>$before,'after'=>$hash,'mode'=>is_file($dest)?(fileperms($dest)&0777):0644];}
+        foreach($files as $path=>$hash){$dest=self::path($target['root'],$path);$before=self::hash($dest);PublicationDestinations::assertAllowed($storage,$target,$path,$before);$changes[$path]=['before'=>$before,'after'=>$hash,'mode'=>is_file($dest)?(fileperms($dest)&0777):0644];}
         $token=bin2hex(random_bytes(24));$folder=self::base($storage).'/'.$token;if(!mkdir($folder,0700)||!mkdir($folder.'/candidate',0700)||!mkdir($folder.'/backup',0700))throw new RuntimeException('No se pudo preparar la revisión.');
         foreach($files as $path=>$hash){$dest=$folder.'/candidate/'.$path;if(!is_dir(dirname($dest)))mkdir(dirname($dest),0700,true);if(!copy($candidate.'/'.$path,$dest)||self::hash($dest)!==$hash)throw new RuntimeException('Copia de revisión incompleta.');}
         $plan=['token'=>$token,'site'=>$site,'actor'=>$actor,'target'=>$key,'target_hash'=>hash('sha256',json_encode($target,JSON_THROW_ON_ERROR)),'domain'=>$target['domain'],'created'=>gmdate('c'),'expires'=>time()+1800,'status'=>'review','versions'=>$versions,'changes'=>$changes];self::save($folder,$plan);return $plan;
@@ -83,9 +82,9 @@ final class Deployment {
         foreach(self::history($storage,$site) as $plan)if($plan['status']==='published'&&$normalize($plan['versions']??[])===$normalize($versions))return self::folder($storage,$plan['token']).'/candidate';
         return null;
     }
-    private static function validateTarget(array $target,array $plan):void {
+    private static function validateTarget(string $storage,array $target,array $plan):void {
         self::root($target['root']);if(hash('sha256',json_encode($target,JSON_THROW_ON_ERROR))!==$plan['target_hash'])throw new RuntimeException('El destino cambió: prepara otra revisión.');
-        foreach($plan['changes'] as $path=>$change)if(!in_array($path,$target['files'],true))throw new RuntimeException('Archivo fuera del ámbito autorizado.');
+        foreach($plan['changes'] as $path=>$change)PublicationDestinations::assertAllowed($storage,$target,$path,$change['before']);
     }
     private static function write(string $root,string $path,string $source,int $mode):void {
         $dest=self::path($root,$path);if(!is_dir(dirname($dest))&&!mkdir(dirname($dest),0755,true)&&!is_dir(dirname($dest)))throw new RuntimeException('No se pudo crear la carpeta de destino.');
@@ -94,14 +93,14 @@ final class Deployment {
     }
     public static function apply(string $storage,string $token,int $site,int $actor,array $target,string $domain,string $candidate):array {
         $folder=self::folder($storage,$token);$lock=fopen(self::base($storage).'/.deploy.lock','c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('Publicación ocupada.');
-        try{$plan=self::read($storage,$token,$site,$actor);self::validateTarget($target,$plan);
+        try{$plan=self::read($storage,$token,$site,$actor);self::validateTarget($storage,$target,$plan);
             if($plan['status']!=='review'||$plan['expires']<time()||$domain!==$plan['domain'])throw new RuntimeException('Confirmación incorrecta o caducada. Revisa nuevamente.');
             if(self::inventory($candidate)!==array_map(fn($c)=>$c['after'],$plan['changes']))throw new RuntimeException('El borrador cambió: revisa los cambios otra vez.');
             foreach($plan['changes'] as $path=>$c){$dest=self::path($target['root'],$path);if(self::hash($dest)!==$c['before'])throw new RuntimeException('La web pública cambió: prepara otra revisión.');if(self::hash($folder.'/candidate/'.$path)!==$c['after'])throw new RuntimeException('Paquete de revisión alterado.');
                 if($c['before']!==null){$backup=$folder.'/backup/'.$path;if(!is_dir(dirname($backup)))mkdir(dirname($backup),0700,true);if(!copy($dest,$backup)||self::hash($backup)!==$c['before'])throw new RuntimeException('No se pudo verificar el respaldo.');}}
             $plan['status']='applying';self::save($folder,$plan);
             try{foreach(self::ordered($plan['changes']) as $path=>$c){if($c['before']!==$c['after'])self::write($target['root'],$path,$folder.'/candidate/'.$path,0644);if(self::hash(self::path($target['root'],$path))!==$c['after'])throw new RuntimeException('Verificación de instalación fallida.');}
-                $plan['status']='published';self::save($folder,$plan);return $plan;
+                PublicationDestinations::record($storage,$target,array_keys($plan['changes']));$plan['status']='published';self::save($folder,$plan);return $plan;
             }catch(\Throwable $e){self::restore($folder,$target,$plan);throw new RuntimeException('Publicación fallida: se restauró la versión anterior.',0,$e);}
         }finally{flock($lock,LOCK_UN);fclose($lock);}
     }
@@ -113,6 +112,6 @@ final class Deployment {
     }
     public static function rollback(string $storage,string $token,int $site,array $target,string $domain):array {
         $folder=self::folder($storage,$token);$lock=fopen(self::base($storage).'/.deploy.lock','c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('Publicación ocupada.');
-        try{$plan=self::read($storage,$token,$site);self::validateTarget($target,$plan);if(!in_array($plan['status'],['published','applying'],true)||$domain!==$plan['domain'])throw new RuntimeException('Restauración no confirmada.');return self::restore($folder,$target,$plan);}finally{flock($lock,LOCK_UN);fclose($lock);}
+        try{$plan=self::read($storage,$token,$site);self::validateTarget($storage,$target,$plan);if(!in_array($plan['status'],['published','applying'],true)||$domain!==$plan['domain'])throw new RuntimeException('Restauración no confirmada.');return self::restore($folder,$target,$plan);}finally{flock($lock,LOCK_UN);fclose($lock);}
     }
 }

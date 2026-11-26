@@ -29,10 +29,10 @@ if (($_GET['action'] ?? '') === 'source-download') {
     $method=(string)($_SERVER['REQUEST_METHOD']??'GET');
     if (!in_array($method,['GET','HEAD'],true)) {http_response_code(405);header('Allow: GET, HEAD');exit('Método no permitido.');}
     $directory=dirname(__DIR__,2).'/landicy-private/source-packages';
-    $archive=$directory.'/LandiCy_codigo_fuente_v0.6.6_AGPL.zip';
+    $archive=$directory.'/LandiCy_codigo_fuente_v0.6.7_AGPL.zip';
     if (is_link($directory)||is_link($archive)||!is_file($archive)||!is_readable($archive)) {http_response_code(404);exit('Fuente no disponible.');}
     header('Content-Type: application/zip');
-    header('Content-Disposition: attachment; filename="LandiCy_codigo_fuente_v0.6.6_AGPL.zip"');
+    header('Content-Disposition: attachment; filename="LandiCy_codigo_fuente_v0.6.7_AGPL.zip"');
     header('Content-Length: '.filesize($archive));
     if ($method==='GET') readfile($archive);
     exit;
@@ -107,6 +107,8 @@ try {
         go('login');
     }
 
+    if ($action === 'publication-center') \LandiCy\PublicationUI::center($user);
+
     if ($action === 'dashboard') {
         if ($user['role'] === 'superadmin') {
             $sites = query('SELECT s.*,p.draft_version,p.published_version FROM sites s JOIN pages p ON p.site_id=s.id AND p.slug="index" ORDER BY s.id DESC')->fetchAll();
@@ -117,13 +119,13 @@ try {
         $sites=array_values(array_filter($sites,static fn($entry)=>DraftTrash::contains(config()['storage'],(int)$entry['id'])===$showTrash));
         Views::start($showTrash?'Papelera de borradores':'Tus sitios', $user);
         echo '<p>Un panel, múltiples proyectos. La publicación produce HTML, CSS, JavaScript y JSON estáticos. · <a href="https://github.com/jerros57/landiCy" target="_blank" rel="noopener noreferrer">LandiCy en GitHub ↗</a></p>';
-        if ($user['role'] === 'superadmin') echo '<p class="actions"><a class="primary button" href="?action=new-site">+ Nuevo sitio</a> <a class="button" href="?action=users">Gestionar usuarios</a></p>';
+        if ($user['role'] === 'superadmin') echo '<p class="actions"><a class="primary button" href="?action=new-site">+ Nuevo sitio</a> <a class="button" href="?action=users">Gestionar usuarios</a> <a class="button success" href="?action=publication-center">Publicar un proyecto…</a></p>';
         if($user['role']==='superadmin')echo '<p><a class="button" href="?action=dashboard">Sitios activos</a> <a class="button" href="?action=dashboard&amp;trash=1">Papelera de borradores</a></p>';
         echo '<div class="cards">';
         foreach ($sites as $site) {
             echo '<article class="card"><p class="overline">' . e($site['slug']) . '</p><h2>' . e($site['name']) . '</h2><p>Versión borrador ' . (int) $site['draft_version']
                 . ' · publicada ' . (int) $site['published_version'] . '</p>';
-            if($showTrash)echo '<a class="button" href="?action=draft-restore&amp;id='.(int)$site['id'].'">Restaurar borrador</a>';else{echo '<a class="button" href="?action=site&amp;id='.(int)$site['id'].'">Gestionar →</a>';if($user['role']==='superadmin')echo ' <a class="button" href="?action=draft-trash&amp;id='.(int)$site['id'].'">Borrar borrador…</a>';}echo '</article>';
+            if($showTrash)echo '<a class="button" href="?action=draft-restore&amp;id='.(int)$site['id'].'">Restaurar borrador</a>';else{echo '<a class="button" href="?action=site&amp;id='.(int)$site['id'].'">Gestionar →</a>';if($user['role']==='superadmin')echo ' <a class="button" href="?action=site-settings&amp;id='.(int)$site['id'].'">Cambiar nombre</a> <a class="button" href="?action=draft-trash&amp;id='.(int)$site['id'].'">Borrar borrador…</a>';}echo '</article>';
         }
         if (!$sites) echo '<p class="muted">'.($showTrash?'No hay borradores en la papelera.':'Aún no tienes sitios asignados.').'</p>';
         echo '</div>'; Views::end(); exit;
@@ -247,7 +249,7 @@ try {
         Views::end(); exit;
     }
 
-    if (in_array($action, ['live-copy','publish-review', 'live-site', 'deploy-confirm', 'deploy-rollback', 'draft-trash', 'draft-restore', 'import-live', 'import-visual', 'pages', 'site', 'edit', 'preview', 'publish', 'download', 'scan', 'source', 'code', 'new-page', 'delete-page', 'media-library', 'media', 'import-file', 'import-code'], true)) {
+    if (in_array($action, ['site-settings','live-copy','publish-review', 'live-site', 'deploy-confirm', 'deploy-rollback', 'draft-trash', 'draft-restore', 'import-live', 'import-visual', 'pages', 'site', 'edit', 'preview', 'publish', 'download', 'scan', 'source', 'code', 'new-page', 'delete-page', 'media-library', 'media', 'import-file', 'import-code'], true)) {
         $siteId = (int) ($_GET['id'] ?? 0);
         $site = site_or_404($siteId, $user);
         $page = site_page($siteId);
@@ -255,6 +257,8 @@ try {
     }
 
     
+    if($action==='site-settings')\LandiCy\SiteIdentity::handle($site,$user,$post);
+
     if(in_array($action,['live-copy','publish-review','live-site','deploy-confirm','deploy-rollback'],true))\LandiCy\PublicationUI::handle($action,$site,$user,$post);
 
     if(in_array($action,['draft-trash','draft-restore'],true)){
@@ -292,7 +296,7 @@ try {
         \LandiCy\EditorChrome::imported($site,$manifest,$path,$versions);
         $images=array_values(array_filter($manifest['files'],static fn($p)=>preg_match('/\.(png|jpe?g|gif|webp)$/iD',$p)));
         echo '<details class="imported-upload" id="imported-upload"><summary>Añadir imagen a la copia</summary><form method="post" enctype="multipart/form-data">'.csrf_field().'<input type="hidden" name="operation" value="upload"><label>JPEG, PNG, WebP o GIF, máximo 5 MB<input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" required></label><button>Añadir imagen</button></form></details>';
-        echo '<script id="imported-model" type="application/json">'.json_encode(['site'=>$siteId,'path'=>$path,'images'=>$images,'pages'=>$manifest['pages']],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_THROW_ON_ERROR).'</script><script src="assets/imported-editor.js?v=066" defer></script>';
+        echo '<script id="imported-model" type="application/json">'.json_encode(['site'=>$siteId,'path'=>$path,'images'=>$images,'pages'=>$manifest['pages']],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_THROW_ON_ERROR).'</script><script src="assets/imported-editor.js?v=067" defer></script>';
         Views::end();exit;
     }
 
@@ -410,7 +414,7 @@ try {
         Views::start($site['name'], $user);
         echo '<p><a href="?action=dashboard">← Mis sitios</a></p><div class="card">';
         echo '<p><strong>Proyecto:</strong> ' . e($site['slug']) . ' · <strong>Dominio orientativo:</strong> ' . e($site['domain_name'] ?: 'sin definir') . '</p>';
-        if($user['role']==='superadmin')echo '<p><a class="button" href="?action=draft-trash&amp;id='.$siteId.'">Borrar borrador…</a></p>';
+        if($user['role']==='superadmin')echo '<p><a class="button" href="?action=site-settings&amp;id='.$siteId.'">Cambiar nombre</a> <a class="button" href="?action=draft-trash&amp;id='.$siteId.'">Borrar borrador…</a></p>';
         echo '<p><strong>Borrador:</strong> v' . (int) $page['draft_version'] . ' · <strong>Publicado:</strong> v' . (int) $page['published_version'] . '</p>';
         echo '<div class="actions"><a class="primary button" href="?action=edit&id=' . $siteId . '">Editar bloques</a>';
         echo '<a class="button" href="?action=code&id=' . $siteId . '">Analizar código</a>';
@@ -623,7 +627,7 @@ try {
         echo '<script id="site-title" type="application/json">' . json_encode((string)$site['name'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) . '</script>';
         echo '<script id="site-media" type="application/json">' . json_encode($media, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) . '</script>';
         echo '<script id="site-id" type="application/json">' . (int)$siteId . '</script>';
-        echo '<script src="assets/editor.js?v=066" defer></script>';
+        echo '<script src="assets/editor.js?v=067" defer></script>';
         Views::end(); exit;
     }
 

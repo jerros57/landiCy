@@ -1,5 +1,5 @@
 {
-  "version": "0.6.6",
+  "version": "0.6.7",
   "source": [
     ".gitignore",
     "CHANGELOG.md",
@@ -91,10 +91,20 @@
     "landicy-private/src/Deployment.php",
     "landicy-private/src/PublicationUI.php",
     "landicy-private/publish-targets.example.php",
-    "tests/v065.php"
+    "tests/v065.php",
+    "landicy-private/src/PublicationDestinations.php",
+    "landicy-private/src/SiteIdentity.php",
+    "tests/v067.php",
+    "tests/ui-projects-fixture.php",
+    "tests/ui-projects.cjs",
+    "tests/v067-db.php"
   ],
   "update": [
-    "public_html/landicy-admin/assets/imported-editor.js",
+    "landicy-private/src/PublicationDestinations.php",
+    "landicy-private/src/SiteIdentity.php",
+    "landicy-private/src/Deployment.php",
+    "landicy-private/src/PublicationUI.php",
+    "landicy-private/src/Access.php",
     "landicy-private/src/Views.php",
     "public_html/landicy-admin/index.php"
   ]
