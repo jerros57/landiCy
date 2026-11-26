@@ -1,3 +1,10 @@
+# Reparación de publicación — v0.6.8 (sin incremento de versión)
+
+- Formularios de contacto conservados como controles inactivos en edición y activados al exportar solo para servicios admitidos.
+- Runtime de contacto con validación, envío explícito y mensajes de éxito/error que dependen de la respuesta real.
+- Iconos Font Awesome 6.5.1 locales con licencia y fuentes incluidas en el paquete, sin sustituciones incompletas.
+- Variantes de logo claras/oscuras y logo blanco del pie conservados.
+
 # v0.6.8 — 2026-11-26
 
 - Corregida la falsa detección de cambios simultáneos al renombrar sitios cuyos nombres están almacenados en latin1 y se leen mediante una conexión UTF-8.

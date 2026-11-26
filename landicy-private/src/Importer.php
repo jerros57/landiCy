@@ -126,8 +126,8 @@ final class Importer {
         if (strlen($html)>1048576) throw new InvalidArgumentException('HTML supera 1 MB.');
         $doc=new \DOMDocument();$previous=libxml_use_internal_errors(true);
         try {$doc->loadHTML('<?xml encoding="UTF-8">'.$html,LIBXML_NONET|LIBXML_NOERROR|LIBXML_NOWARNING);} finally {libxml_clear_errors();libxml_use_internal_errors($previous);}
-        $xpath=new \DOMXPath($doc);
-        foreach ($xpath->query('//script|//iframe|//object|//embed|//base|//form|//input|//textarea|//select|//svg|//math|//template|//meta[@http-equiv]') as $node) $node->parentNode?->removeChild($node);
+        $xpath=new \DOMXPath($doc);PublicForms::inert($doc);
+        foreach ($xpath->query('//script|//iframe|//object|//embed|//base|//svg|//math|//template|//meta[@http-equiv]') as $node) $node->parentNode?->removeChild($node);
         foreach ($xpath->query('//*') as $node) {
             foreach (iterator_to_array($node->attributes) as $attr) {
                 $name=strtolower($attr->name);$value=trim($attr->value);
@@ -149,7 +149,7 @@ final class Importer {
         self::limits($files);
         $index=isset($files['index.html'])?'index.html':(isset($files['index.htm'])?'index.htm':'');
         if ($index==='') throw new InvalidArgumentException('Se requiere index.html o index.htm en la raíz del sitio.');
-        $pages=[];$clean=[];$seen=[];$scripts=[];$warnings=['Scripts desactivados en edición; vista previa JS aislada disponible. Formularios, CSS externo, SVG y recursos no admitidos se omiten. No se garantiza fidelidad exacta.'];
+        $pages=[];$clean=[];$seen=[];$scripts=[];$warnings=['Scripts desactivados en edición; vista previa JS aislada disponible. Los formularios se conservan inactivos en edición; solo servicios autorizados se activan al publicar. CSS externo, SVG y recursos no admitidos se omiten. No se garantiza fidelidad exacta.'];
         $modules=$files;foreach($files as $asset=>$contents)if(strtolower(pathinfo($asset,PATHINFO_EXTENSION))==='css')$files[$asset]=ImportedCanvas::expandCss($asset,$modules);
         $paths=array_keys($files);usort($paths,fn($a,$b)=>($a===$index?-1:($b===$index?1:strcmp($a,$b))));
         foreach ($paths as $path) {
@@ -278,7 +278,7 @@ final class Importer {
         $mime=['html'=>'text/html','htm'=>'text/html','css'=>'text/css','png'=>'image/png','jpg'=>'image/jpeg','jpeg'=>'image/jpeg','gif'=>'image/gif','webp'=>'image/webp','ico'=>'image/x-icon','woff'=>'font/woff','woff2'=>'font/woff2'][$ext]??'text/plain';
         header('Content-Type: '.$mime.(str_starts_with($mime,'text/')?'; charset=utf-8':''));
         header('X-Content-Type-Options: nosniff');header('Cache-Control: private, no-store');
-        header("Content-Security-Policy: sandbox allow-same-origin; default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; script-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'");
+        header("Content-Security-Policy: sandbox allow-same-origin; default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self' data:; script-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'");
         $contents=in_array($ext,['html','htm'],true)?ImportedCanvas::composeFile($file,$path):(string)file_get_contents($file);
         if(in_array($ext,['html','htm','css'],true))$contents=self::preview($contents,$path,$prefix);
         if(in_array($ext,['html','htm'],true))$contents=str_replace('</head>','<style data-lcy-static="1">[data-aos],.reveal,.fade-in,.animate-on-scroll{opacity:1!important;transform:none!important}html{scroll-behavior:auto}button{cursor:pointer}#theme-toggle:empty:before{content:"◐"}#nav-toggle:empty:before{content:"☰"}@media(max-width:650px){.lcy-layout-grid{grid-template-columns:1fr!important}}</style></head>',$contents);

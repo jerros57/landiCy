@@ -18,7 +18,7 @@ try{
  $editor=Importer::preview(ImportedCanvas::composeFile(Importer::file($base.'/storage',1,'index.html'),'index.html'),'index.html','?action=import-file&id=1&file=');ok052(!str_contains($editor,'<script'),'Editor document remains script free');
  $decoded=ImportedCanvas::decode('<p data-lcy-selected="1">Text</p><style data-lcy-static="1">.editor{}</style>','index.html',1,$m);ok052(!str_contains($decoded,'data-lcy-static')&&!str_contains($decoded,'data-lcy-selected'),'Transient editor styles stripped');
  $tabs=EditorChrome::tabs();foreach(['Insertar','Editar','Páginas','Temas','Cabecera y pie'] as $label)ok052(str_contains($tabs,$label),'Shared tab '.$label);
- ok052(str_contains(EditorChrome::iconCss(),'.fa-eye::before')&&str_contains(EditorChrome::iconCss(),'.fa-moon::before'),'Local icon fallbacks available');
+ ok052(preg_match('/\.fa-eye:{1,2}before/',EditorChrome::iconCss())&&preg_match('/\.fa-moon:{1,2}before/',EditorChrome::iconCss()),'Local icon fallbacks available');
  ok052(Access::allows('import-live','admin',true)&&!Access::allows('import-live','admin',false),'Interactive preview respects assignment');ok052(!Access::allows('import-live','unknown'),'Interactive preview denies unknown roles');
  ok052(hash_file('sha256',$base.'/source/index.html')===hash('sha256',$source),'Original source untouched');
  echo "$n v0.5.2 checks PASS\n";

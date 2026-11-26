@@ -1,11 +1,25 @@
 {
   "version": "0.6.8",
-  "baseline_version": "0.6.7",
+  "baseline_version": "0.6.8",
   "database_migration": false,
   "hash_algorithm": "SHA-256",
   "manifest_integrity": "MANIFEST.json is covered by the externally hashed source ZIP.",
   "update_files": [
-    "landicy-private/src/SiteIdentity.php",
+    "landicy-private/src/IconAssets.php",
+    "landicy-private/src/PublicForms.php",
+    "public_html/landicy-admin/assets/vendor/fontawesome/all.min.css",
+    "public_html/landicy-admin/assets/vendor/fontawesome/LICENSE.txt",
+    "public_html/landicy-admin/assets/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+    "public_html/landicy-admin/assets/vendor/fontawesome/webfonts/fa-regular-400.woff2",
+    "public_html/landicy-admin/assets/vendor/fontawesome/webfonts/fa-brands-400.woff2",
+    "public_html/landicy-admin/assets/vendor/fontawesome/webfonts/fa-v4compatibility.woff2",
+    "landicy-private/src/Importer.php",
+    "landicy-private/src/ImportedCanvas.php",
+    "landicy-private/src/Builder.php",
+    "landicy-private/src/EditorChrome.php",
+    "landicy-private/src/PublicationUI.php",
+    "public_html/landicy-admin/assets/site-runtime.js",
+    "public_html/landicy-admin/assets/imported-editor.js",
     "landicy-private/src/Views.php",
     "public_html/landicy-admin/index.php"
   ],
@@ -19,10 +33,10 @@
     },
     {
       "file": "CHANGELOG.md",
-      "sha256": "1468a742d2e67d53e6f77f352acf54a2cc28da644487b2e6a5a10be9879687ab",
-      "bytes": 9070,
+      "sha256": "5f448d1345b42dec1dbf0b131d2d70627dc6b99be20d3d415bd66361c26d8fcd",
+      "bytes": 9576,
       "update": false,
-      "baseline_sha256": "77b8afbb8207fbd21f7ce9d0712cfc6ffa430ac34e2fb4d2e00e8829ebc5c193"
+      "baseline_sha256": "1468a742d2e67d53e6f77f352acf54a2cc28da644487b2e6a5a10be9879687ab"
     },
     {
       "file": "IMPLEMENTACION.md",
@@ -43,7 +57,7 @@
       "sha256": "1af1a5f1c33549a3fcc1e3752521dd663086d36aea434da6c9435600b22c37ae",
       "bytes": 2074,
       "update": false,
-      "baseline_sha256": "05c87f15b7e14a947ad72af0debe8f0868d812b5104756a6ea07536dc4e47d8c"
+      "baseline_sha256": "1af1a5f1c33549a3fcc1e3752521dd663086d36aea434da6c9435600b22c37ae"
     },
     {
       "file": "ROADMAP.md",
@@ -71,7 +85,7 @@
       "sha256": "798a8d19f2adf20f8711b3c93b6b312369b11d7a7e7043fe533c13c268ac78be",
       "bytes": 6,
       "update": false,
-      "baseline_sha256": "a44c09a63563688578d3d87354e992d7ce974922707d70d563fbf884ac571c5f"
+      "baseline_sha256": "798a8d19f2adf20f8711b3c93b6b312369b11d7a7e7043fe533c13c268ac78be"
     },
     {
       "file": "landicy-private/CONTRIBUTING.md",
@@ -113,7 +127,7 @@
       "sha256": "abe939a255232dbc976908daa12bb6e50d1c1be415f39f8b89668dbd690382d6",
       "bytes": 390,
       "update": false,
-      "baseline_sha256": "b450670dd0f2dfe9d54a6dbd106aee2dceaac282f34c133eca6783f790804341"
+      "baseline_sha256": "abe939a255232dbc976908daa12bb6e50d1c1be415f39f8b89668dbd690382d6"
     },
     {
       "file": "landicy-private/bin/create-admin.php",
@@ -222,9 +236,9 @@
     },
     {
       "file": "landicy-private/src/Builder.php",
-      "sha256": "04f365383e4a853f5dc6a22d5266103fefa310cad09e5fb265ef72cdaaa456ea",
-      "bytes": 49011,
-      "update": false,
+      "sha256": "03ee1199e79101b784dad28c2e32efdbbabfe60431c9cfea3ecd92301e6a77ea",
+      "bytes": 49051,
+      "update": true,
       "baseline_sha256": "04f365383e4a853f5dc6a22d5266103fefa310cad09e5fb265ef72cdaaa456ea"
     },
     {
@@ -236,23 +250,23 @@
     },
     {
       "file": "landicy-private/src/EditorChrome.php",
-      "sha256": "33db8613a1b81cde8c1430312b6237536a63d3afc6af52f3d31bd97a74657c69",
-      "bytes": 7984,
-      "update": false,
+      "sha256": "e1f6b2b30dd0f5305cb06275bbfde8aaf7683b14a0c95094764c08ec5462fbe2",
+      "bytes": 8048,
+      "update": true,
       "baseline_sha256": "33db8613a1b81cde8c1430312b6237536a63d3afc6af52f3d31bd97a74657c69"
     },
     {
       "file": "landicy-private/src/ImportedCanvas.php",
-      "sha256": "4ef8ba8309ac5a0b3c6990ca629362e32b2d212c8fc93ecdbf3a565d62a8ab64",
-      "bytes": 11770,
-      "update": false,
+      "sha256": "860dba84732f272793be0ce05d752499f5027135923a342c386353663dcad99a",
+      "bytes": 11892,
+      "update": true,
       "baseline_sha256": "4ef8ba8309ac5a0b3c6990ca629362e32b2d212c8fc93ecdbf3a565d62a8ab64"
     },
     {
       "file": "landicy-private/src/Importer.php",
-      "sha256": "b0366e4cf6d91de51fd776012baf8b85a8b739550976eb171e411ab9bb841b22",
-      "bytes": 23702,
-      "update": false,
+      "sha256": "83f8327dd1d7ec123898b66a599157ab1d61139f4f6942e5fcba2fe5590c9c05",
+      "bytes": 23788,
+      "update": true,
       "baseline_sha256": "b0366e4cf6d91de51fd776012baf8b85a8b739550976eb171e411ab9bb841b22"
     },
     {
@@ -306,10 +320,10 @@
     },
     {
       "file": "landicy-private/src/Views.php",
-      "sha256": "7f955ba423732b9856a6ef3703ab64544561c965c8ee1bb495a59b28caf13b7a",
-      "bytes": 2907,
+      "sha256": "c5195f844a171ff909cb7f80de91a14ef41d841f0140daee545f284bc92e39a1",
+      "bytes": 2913,
       "update": true,
-      "baseline_sha256": "dea2f6b3297e356b53359bfa4f052e4844a72e0cb73e7a3c71b9624fa9d31b87"
+      "baseline_sha256": "7f955ba423732b9856a6ef3703ab64544561c965c8ee1bb495a59b28caf13b7a"
     },
     {
       "file": "landicy-private/src/bootstrap.php",
@@ -348,9 +362,9 @@
     },
     {
       "file": "public_html/landicy-admin/assets/imported-editor.js",
-      "sha256": "7208951ed5f21a3c1f2c9f84eb1833ce9819b3758ab0250b0b2aa8a8b31b85e4",
-      "bytes": 26010,
-      "update": false,
+      "sha256": "9ad3590b6866964c0cabbe86c4b0f59d710078928a3a976183026c108435aabd",
+      "bytes": 26366,
+      "update": true,
       "baseline_sha256": "7208951ed5f21a3c1f2c9f84eb1833ce9819b3758ab0250b0b2aa8a8b31b85e4"
     },
     {
@@ -369,24 +383,24 @@
     },
     {
       "file": "public_html/landicy-admin/assets/site-runtime.js",
-      "sha256": "87013b8179f1e23a9f809b4f8df6f65b389289eee015fc0cdb12e2ab7d456670",
-      "bytes": 1901,
-      "update": false,
+      "sha256": "70aca764c3570009416e30504e71119fcf8795525936fa34813147a7f920b79e",
+      "bytes": 4197,
+      "update": true,
       "baseline_sha256": "87013b8179f1e23a9f809b4f8df6f65b389289eee015fc0cdb12e2ab7d456670"
     },
     {
       "file": "public_html/landicy-admin/index.php",
-      "sha256": "3c670b856898140cd20e11c0eea1eb2a9f076fb927e39d57919cb5f945bc3846",
-      "bytes": 85553,
+      "sha256": "6a15fea701b5570f8257623bc85ea83dc248879142a22c9a1d12300d5cac28e9",
+      "bytes": 85559,
       "update": true,
-      "baseline_sha256": "27d1278685ad3afcb44011a15b6c708a84314568499359d4dcead8681e647b74"
+      "baseline_sha256": "3c670b856898140cd20e11c0eea1eb2a9f076fb927e39d57919cb5f945bc3846"
     },
     {
       "file": "release-files.json",
-      "sha256": "acabf9204fc52deb2443520c1cfcd2c2dbdad61e11aee9998e2e7b7a2add5ee7",
-      "bytes": 3695,
+      "sha256": "c9b12785e65b27c0e418804979fac95c38173c13c17c0b79e94e1d473ef063f4",
+      "bytes": 5223,
       "update": false,
-      "baseline_sha256": "289e7e7a2ce4a89e70ad25c0163326b8178cb5f6637bdcd8d0198f6e4093a64f"
+      "baseline_sha256": "acabf9204fc52deb2443520c1cfcd2c2dbdad61e11aee9998e2e7b7a2add5ee7"
     },
     {
       "file": "tests/http.php",
@@ -488,8 +502,8 @@
     },
     {
       "file": "tests/v052.php",
-      "sha256": "5899f304a6c474d1f797d574a7f5c568de6f0b5c983a5d270d2416c2048a2b31",
-      "bytes": 3705,
+      "sha256": "0f22019315e9684a43503529815f508261b9ece50d1a1bfc2d4a382489d29a22",
+      "bytes": 3715,
       "update": false,
       "baseline_sha256": "5899f304a6c474d1f797d574a7f5c568de6f0b5c983a5d270d2416c2048a2b31"
     },
@@ -498,7 +512,7 @@
       "sha256": "1a3500fab2d6f7a231a1fb35f12487279de1a7ee1e6bbb39447ff87cc7651394",
       "bytes": 2654,
       "update": false,
-      "baseline_sha256": "6421e782b45e91795a5f10673e3696b2c0152a45a85a45b1015379ca56402dba"
+      "baseline_sha256": "1a3500fab2d6f7a231a1fb35f12487279de1a7ee1e6bbb39447ff87cc7651394"
     },
     {
       "file": "landicy-private/src/RichText.php",
@@ -621,9 +635,9 @@
     },
     {
       "file": "landicy-private/src/PublicationUI.php",
-      "sha256": "33b6ce6b0268bc90bc8b62f88c8640fb0476ed432d631ee3e3b5fb19753296e8",
-      "bytes": 12703,
-      "update": false,
+      "sha256": "6d73212881af9aa923c2f89d23165c07a3a6cca987106a1d24c34b6414fc7fb3",
+      "bytes": 13236,
+      "update": true,
       "baseline_sha256": "33b6ce6b0268bc90bc8b62f88c8640fb0476ed432d631ee3e3b5fb19753296e8"
     },
     {
@@ -651,8 +665,8 @@
       "file": "landicy-private/src/SiteIdentity.php",
       "sha256": "cb8921575e936ff302f6a89e528d75fd09e9aa6b7913263d8dd1b965f4de1ff8",
       "bytes": 2700,
-      "update": true,
-      "baseline_sha256": "a8d8ae4766c486b57c00e78a27bb2fe350027586bb3864feeb1a1004f71cfaa0"
+      "update": false,
+      "baseline_sha256": "cb8921575e936ff302f6a89e528d75fd09e9aa6b7913263d8dd1b965f4de1ff8"
     },
     {
       "file": "tests/v067.php",
@@ -680,7 +694,78 @@
       "sha256": "7027b074cd776455d382e92dcd11e05a387d47b62d7fb374985198702967c4e4",
       "bytes": 2123,
       "update": false,
-      "baseline_sha256": "4ce3b5fcfae9eaf97c9b569004d2dbe8c947429dded81905d955a767b419250b"
+      "baseline_sha256": "7027b074cd776455d382e92dcd11e05a387d47b62d7fb374985198702967c4e4"
+    },
+    {
+      "file": "landicy-private/src/IconAssets.php",
+      "sha256": "6e11721ed9b319c910658e647a70cd326c80a8f10ebcc7828f48887c2c5b6e90",
+      "bytes": 3057,
+      "update": true,
+      "baseline_sha256": null
+    },
+    {
+      "file": "landicy-private/src/PublicForms.php",
+      "sha256": "272be0e545050a7f7b7503f962968ae637077f6f7b4db85fd5c294c4ad3b283e",
+      "bytes": 3349,
+      "update": true,
+      "baseline_sha256": null
+    },
+    {
+      "file": "tests/publication-repair.php",
+      "sha256": "23aba2ff17fea54e5df16956e741b2981210a1391acd556e4baa97bf4d393906",
+      "bytes": 4602,
+      "update": false,
+      "baseline_sha256": null
+    },
+    {
+      "file": "public_html/landicy-admin/assets/vendor/fontawesome/all.min.css",
+      "sha256": "c22cfb6520a7fdbb738632834019acf47c78b1279462c0eb4cb83bae83ecb5a7",
+      "bytes": 102641,
+      "update": true,
+      "baseline_sha256": null
+    },
+    {
+      "file": "public_html/landicy-admin/assets/vendor/fontawesome/LICENSE.txt",
+      "sha256": "0aa8f86525273b2efa4f40f4272a188e187704252170e979dc06879adf68d43c",
+      "bytes": 7427,
+      "update": true,
+      "baseline_sha256": null
+    },
+    {
+      "file": "public_html/landicy-admin/assets/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+      "sha256": "1fbdfd5b5eeb365202f30b045bf3ba5e64cce0dddf1c58af74a4feb0158a03a2",
+      "bytes": 156496,
+      "update": true,
+      "baseline_sha256": null
+    },
+    {
+      "file": "public_html/landicy-admin/assets/vendor/fontawesome/webfonts/fa-regular-400.woff2",
+      "sha256": "398a1f8d508a0f822fe2f8e6a75ba1cd759bfcbccf1f6b49b00da04372559eca",
+      "bytes": 25464,
+      "update": true,
+      "baseline_sha256": null
+    },
+    {
+      "file": "public_html/landicy-admin/assets/vendor/fontawesome/webfonts/fa-brands-400.woff2",
+      "sha256": "33bc709adb75706b44e269a0a4809fe58aef514c1cf6a4acf5882744dce50c69",
+      "bytes": 117400,
+      "update": true,
+      "baseline_sha256": null
+    },
+    {
+      "file": "public_html/landicy-admin/assets/vendor/fontawesome/webfonts/fa-v4compatibility.woff2",
+      "sha256": "ef7d655a2e69d853c7dfdd2b6e41739d18d1274300421c104c574e3f2361c3db",
+      "bytes": 4792,
+      "update": true,
+      "baseline_sha256": null
+    },
+    {
+      "file": "tests/ui-publication-repair.cjs",
+      "sha256": "73980f6a1a25b21f7c25c00b672715c3ed19a09fe1f64b9b32d3390dc0599879",
+      "bytes": 5893,
+      "update": false,
+      "baseline_sha256": null
     }
-  ]
+  ],
+  "revision": "publication-repair-1"
 }

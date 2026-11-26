@@ -53,7 +53,7 @@ final class ImportedCanvas {
         }}return (string)$doc->saveHTML();
     }
     public static function exportPage(string $storage,int $siteId,string $path,array $pages):string {
-        $manifest=Importer::manifest($storage,$siteId);$file=Importer::file($storage,$siteId,$path);$doc=self::document(Importer::html(self::composeFile($file,$path)));$x=new \DOMXPath($doc);
+        $manifest=Importer::manifest($storage,$siteId);$file=Importer::file($storage,$siteId,$path);$doc=self::document(Importer::html(self::composeFile($file,$path)));$x=new \DOMXPath($doc);IconAssets::variants($doc,$manifest,$path);PublicForms::activate($doc);
         $rewrite=static function(string $url)use($path,$manifest,$pages):string {
             if(str_starts_with($url,'#')||preg_match('~^(https?://|mailto:|tel:)~i',$url))return $url;
             [$value,$fragment]=array_pad(explode('#',$url,2),2,'');$target=Importer::resolve($path,$value);if($target===null)return '#';
@@ -63,7 +63,7 @@ final class ImportedCanvas {
         };
         foreach($x->query('//*') as $node)foreach(iterator_to_array($node->attributes) as $attr){if(in_array(strtolower($attr->name),['src','href','poster','data-lcy-light-src','data-lcy-dark-src'],true))$node->setAttribute($attr->name,$rewrite($attr->value));if(strtolower($attr->name)==='style')$node->setAttribute('style',preg_replace_callback('~url\(\s*(["\']?)(.*?)\1\s*\)~is',static fn($m)=>'url("'.$rewrite($m[2]).'")',$attr->value)??'');}
         foreach($x->query('//style') as $style)$style->textContent=preg_replace_callback('~url\(\s*(["\']?)(.*?)\1\s*\)~is',static fn($m)=>'url("'.$rewrite($m[2]).'")',$style->textContent)??'';
-        foreach(iterator_to_array($doc->childNodes) as $n)if($n->nodeType===XML_PI_NODE)$doc->removeChild($n);$script=$doc->createElement('script');$script->setAttribute('src','js/site.js');$script->setAttribute('defer','');$doc->getElementsByTagName('body')->item(0)?->appendChild($script);$style=$doc->createElement('style');$style->textContent=Builder::canvasCss().EditorChrome::iconCss().'@media(max-width:650px){.lcy-layout-grid{grid-template-columns:1fr!important}}';$doc->getElementsByTagName('head')->item(0)?->appendChild($style);return (string)$doc->saveHTML();
+        foreach(iterator_to_array($doc->childNodes) as $n)if($n->nodeType===XML_PI_NODE)$doc->removeChild($n);$script=$doc->createElement('script');$script->setAttribute('src','js/site.js?v='.substr(hash('sha256',Builder::runtimeJs()),0,12));$script->setAttribute('defer','');$doc->getElementsByTagName('body')->item(0)?->appendChild($script);$style=$doc->createElement('style');$style->textContent=Builder::canvasCss().'@media(max-width:650px){.lcy-layout-grid{grid-template-columns:1fr!important}}';$doc->getElementsByTagName('head')->item(0)?->appendChild($style);IconAssets::link($doc);return (string)$doc->saveHTML();
     }
 
     public static function attachMedia(string $storage,int $siteId,string $mediaPath):string {

@@ -33,6 +33,7 @@ final class EditorChrome {
         return $html.'</div>';
     }
     public static function iconCss():string {
+        if(IconAssets::available())return IconAssets::inline();
         // Small local fallbacks; no external icon fonts or third-party assets.
         $icons=['moon'=>'◐','sun'=>'☀','bars'=>'☰','xmark'=>'×','arrow-right'=>'→','arrow-up-right-from-square'=>'↗','users'=>'♟','lightbulb'=>'☼','eye'=>'◉','compass-drafting'=>'◇','bullseye'=>'◎','heart'=>'♡','award'=>'☆','folder-tree'=>'▤','check'=>'✓','arrow-trend-up'=>'↗','seedling'=>'♧','briefcase'=>'▣','bullhorn'=>'◁','envelope'=>'✉','location-dot'=>'⌖','phone'=>'☎','linkedin'=>'in','instagram'=>'◎','github'=>'⌘','link'=>'↗'];
         $css='[class*="fa-"]:not(:has(svg))::before{font-family:system-ui!important;font-style:normal;display:inline-block;min-width:1em;text-align:center}';foreach($icons as $key=>$glyph)$css.='.fa-'.$key.'::before{content:"'.$glyph.'"}';return $css;

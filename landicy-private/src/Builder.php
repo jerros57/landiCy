@@ -496,6 +496,7 @@ HTML;
             self::write("$temp/js/site.js", self::runtimeJs());
             self::write("$temp/data/content.json", json_encode(['site'=>['slug'=>$slug,'name'=>$site['name']], 'theme'=>self::normalizeTheme($theme),'blocks'=>($data[0]['blocks'] ?? []), 'pages'=>$data], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
             self::write("$temp/assets/LEEME.txt", 'Las imágenes externas HTTPS se enlazan desde sus direcciones originales. Para producción, hospédalas bajo un dominio que controles.' . "\n");
+            IconAssets::publish($temp);
             // Incluye imágenes privadas del sitio en el ZIP, con rutas relativas img/.
             $mediaPath = rtrim($storage, '/') . '/media/' . (int)($site['id'] ?? 0);
             if (is_dir($mediaPath)) {
