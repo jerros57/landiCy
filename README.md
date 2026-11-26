@@ -1,4 +1,4 @@
-# LandiCy v0.6.3
+# LandiCy v0.6.4
 
 Constructor ligero PHP/MySQL/HTML/CSS/JavaScript nativo. AGPL-3.0-or-later con la excepción de salida existente. Mantiene las páginas, permisos, historial, importación y publicación anteriores. No necesita WordPress, React ni un servicio Node.
 
@@ -11,3 +11,5 @@ Superadministrador crea sitios y aprueba publicaciones; secundarios editan únic
 El arrastre agrupa eventos por frame y reutiliza medidas durante el gesto; el editor de copias evita serializaciones duplicadas. Los favicons bitmap locales se conservan al guardar/importar. Ver el informe de rendimiento para mediciones sintéticas y límites.
 
 El superadministrador puede borrar proyectos sin publicación con una confirmación explícita y moverlos a una papelera recuperable. No se borran sus páginas, recursos, historial ni archivos públicos.
+
+La vista previa interactiva conserva variantes explícitas de logos, resuelve recursos privados insertados por JavaScript, respeta móvil/tableta y mantiene las secciones al navegar entre páginas. Los recursos de componentes se expanden bajo demanda dentro del sandbox.

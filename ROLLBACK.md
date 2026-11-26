@@ -1,5 +1,5 @@
-# Reversión v0.6.3 → v0.6.2
+# Reversión de v0.6.4
 
-Usar rollback.php --verify-only del respaldo privado previo y revisar antes de --apply. Restaura solo código/configuración, rechaza deriva y no restaura SQL ni borra borradores. El informe de entrega identifica la ruta exacta. La clase nueva puede quedar inerte.
+Ejecutar rollback.php --verify-only del respaldo previo antes de --apply. El informe identifica su ruta. La reversión restaura únicamente los archivos de código reemplazados y, para esta instalación, el footer de la copia privada anterior. Rechaza cambios posteriores y comprueba el hash de configuración. No restaura tablas SQL.
 
-Importante: v0.6.2 no interpreta marcadores de papelera. Al volver a esa versión los proyectos conservados se vuelven a listar como activos; no se pierde su contenido. Restaurar borradores desde la interfaz de v0.6.3 es distinto de revertir el código. No borrar manualmente marcadores de proyectos ajenos.
+El archivo cifrado de respaldo conserva la configuración y el almacenamiento anteriores. La reversión habitual de esta actualización conserva la configuración actual verificada y no requiere editar credenciales.

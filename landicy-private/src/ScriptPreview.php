@@ -26,7 +26,14 @@ final class ScriptPreview {
         $types=['png'=>'image/png','jpg'=>'image/jpeg','jpeg'=>'image/jpeg','gif'=>'image/gif','webp'=>'image/webp','ico'=>'image/x-icon','woff'=>'font/woff','woff2'=>'font/woff2'];
         foreach($manifest['files'] as $asset){$ext=strtolower(pathinfo($asset,PATHINFO_EXTENSION));if(isset($types[$ext]))$assets[$asset]='data:'.$types[$ext].';base64,'.base64_encode((string)file_get_contents(Importer::file($storage,$id,$asset)));if($ext==='css')$css[$asset]=Importer::preview((string)file_get_contents(Importer::file($storage,$id,$asset)),$asset,$prefix);}
         $html=self::embedded(ImportedCanvas::composeFile($file,$path),$path,$prefix,$assets,$css);
-        $resources=[];foreach($manifest['files'] as $asset)if(preg_match('/\.html?$/iD',$asset))$resources[$asset]=self::embedded((string)file_get_contents(Importer::file($storage,$id,$asset)),in_array($asset,ImportedCanvas::PARTS,true)?$path:$asset,$prefix,$assets,$css);foreach($css as $asset=>$value)$resources[$asset]=$value;
+        // Keep fetched HTML lightweight. The sandbox expands local assets on demand.
+        $resources=[];
+        foreach($manifest['files'] as $asset) {
+            if(!preg_match('/\.html?$/iD',$asset))continue;
+            $base=in_array($asset,ImportedCanvas::PARTS,true)?$path:$asset;
+            $resources[$asset]=Importer::preview((string)file_get_contents(Importer::file($storage,$id,$asset)),$base,$prefix);
+        }
+        foreach($css as $asset=>$value)$resources[$asset]=$value;
         $model=['path'=>$path,'prefix'=>$prefix,'files'=>$manifest['files'],'resources'=>$resources,'assets'=>$assets];
         $safe=JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_THROW_ON_ERROR;
         $runtime=(string)file_get_contents(dirname(__DIR__,2).'/public_html/landicy-admin/assets/sandbox-preview.js');

@@ -1,5 +1,11 @@
-# Pruebas v0.6.3
+# Pruebas v0.6.4
 
-Nuevas suites v063.php y http063.php verifican marcadores, conservación de contenido, restauración, permisos, CSRF, confirmación obligatoria, versiones obsoletas, GET sin efectos, bloqueo de edición/publicación y proyectos publicados. HTTP se ejecuta exclusivamente en una instancia privada con tablas sintéticas registradas. El informe final detalla resultados efectivos y limpieza.
+v064.php comprueba que el documento principal incrusta su logo y que el modelo de componentes conserva referencias privadas sin duplicar imágenes. ui-preview.cjs comprueba logos, fuentes, proxy, componentes, anclas, móvil/tableta y aislamiento usando los módulos reales del editor y fixtures privados.
 
-La confirmación no depende de un confirm JavaScript: es una pantalla con nombre del proyecto, alcance, Cancelar y checkbox obligatorio; el servidor valida también esa decisión. Navegador verifica cancelar y confirmar, y las rutas PHP verifican las mutaciones en datos sintéticos. No se borran borradores reales al probar o instalar.
+El informe de implementación registra los resultados ejecutados, los hashes de paquetes, respaldo y comprobaciones posteriores. Las capturas de prueba y recursos privados no se incluyen en el código fuente distribuido.
+
+## Usabilidad — 2026-11-25
+
+61 comprobaciones de ui-canvas.cjs con gestos reales de ratón en Edge sobre fixtures PHP sintéticos: creador e importados, columnas, secciones, tamaños, edición, autoguardado, conflictos, recuperación, móvil, deshacer/rehacer y cancelación repetida. Sin errores JavaScript. También 23 comprobaciones de ui-preview.cjs, 8 estáticas y sintaxis de 14 JS/CJS. No se ejecutaron PHP/MySQL ni despliegues en esta revisión de movimiento; las pruebas PHP de v0.6.4 constan en su informe previo.
+
+El cambio de zoom se verifica como preferencia; no se certifica aquí el arrastre automatizado a 75 %, ya que Edge/Playwright devuelve coordenadas de iframe distintas de la captura al usar CSS zoom. Las pruebas de arrastre se ejecutan a escala normal.

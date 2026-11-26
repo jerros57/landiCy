@@ -1,4 +1,21 @@
-# v0.6.3 — 2026-10-29
+# Pendiente — usabilidad del editor (2026-11-25)
+
+- Secciones completas se reordenan como hermanas, sin anidarse accidentalmente al soltarlas sobre un texto.
+- Soltar fuera de un destino válido conserva la posición y los márgenes originales.
+- Cancelar con Escape o perder la captura del puntero retira los eventos del gesto; desaparecen las guías y la línea de destino obsoleta.
+- Filas del creador se insertan antes o después del grupo completo de destino.
+- Seis regresiones adicionales de navegador, además de la suite de vista previa. Corrección local pendiente de despliegue; la versión instalada continúa en 0.6.4.
+
+# v0.6.4 — 2026-11-24
+
+- Logos con variantes explícitas estables frente a scripts de tema heredados.
+- Recursos privados insertados por JavaScript resueltos dentro del sandbox, sin solicitudes autenticadas desde el iframe.
+- Navegación entre páginas conserva anclas y las valida contra la lista de páginas adjuntas.
+- Vista previa con el tamaño móvil o tableta elegido en el editor.
+- HTML de componentes expandido bajo demanda para reducir imágenes duplicadas.
+- Pruebas de regresión PHP y navegador. Sin migración SQL.
+
+## v0.6.3 — 2026-10-29
 
 - Borrar borrador desde panel y gestión del proyecto, con pantalla nominativa y confirmación obligatoria en servidor.
 - Papelera recuperable de proyectos sin publicación; restauración también confirmada.

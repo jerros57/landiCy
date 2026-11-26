@@ -1,7 +1,7 @@
-# Actualización v0.6.2 → v0.6.3
+# Actualización v0.6.3 → v0.6.4
 
-Verificar rutas/dominio y base exclusiva LandiCy, symlinks y deriva de hashes. Crear respaldo privado recuperable y verificar rollback. Ejecutar sintaxis PHP/JS, pruebas aisladas y navegador antes de instalar. Aplicar solo los cuatro update_files de MANIFEST.json: DraftTrash.php y Access.php primero, Views.php después e index.php al final. Conservar configuración, almacenamiento y base; no hay migración SQL.
+Verificar rutas canónicas, dominio, base exclusiva y hashes anteriores. Preparar respaldo privado cifrado recuperable y comprobar rollback. Aplicar los cinco update_files de MANIFEST.json. Instalar sandbox-preview.js antes de ScriptPreview.php, seguido de imported-editor.js y Views.php, con index.php al final.
 
-La papelera usa marcadores privados storage/draft-trash por ID numérico; no elimina filas ni contenido. El usuario confirma cada operación con CSRF, checkbox obligatorio y token actual. Solo el superadministrador puede borrar/restaurar proyectos, y solo si ninguna página tiene versión publicada. Un proyecto en papelera no se puede editar ni publicar.
+Guardar la fuente correspondiente en landicy-private/source-packages/LandiCy_codigo_fuente_v0.6.4_AGPL.zip. La ruta source-download sirve ese archivo fijo. Conservar configuración, almacenamiento y tablas existentes. Esta actualización no requiere migraciones.
 
-Guardar fuente fija en landicy-private/source-packages/LandiCy_codigo_fuente_v0.6.3_AGPL.zip, servida por source-download. No cambiar reglas del hosting ni copiar sobre todo public_html. No tocar herUX/UX Day. Para instalación nueva, ver landicy-private/docs/INSTALACION_CPANEL.md.
+Comprobar la vista previa desde el editor, logos en ambos temas, móvil/tableta y navegación entre páginas con sección. Para logos que deben conservar el mismo bitmap, asignar esa ruta a data-lcy-light-src y data-lcy-dark-src en el borrador. El informe de esta entrega describe el ajuste del footer privado de herUX.

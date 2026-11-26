@@ -1,5 +1,5 @@
 {
-  "version": "0.6.3",
+  "version": "0.6.4",
   "source": [
     ".gitignore",
     "CHANGELOG.md",
@@ -85,12 +85,17 @@
     "landicy-private/src/DraftTrash.php",
     "tests/v063.php",
     "tests/http063.php",
-    "tests/ui-trash.cjs"
+    "tests/ui-trash.cjs",
+    "tests/v064.php",
+    "tests/ui-preview.cjs"
   ],
   "update": [
-    "landicy-private/src/DraftTrash.php",
-    "landicy-private/src/Access.php",
+    "public_html/landicy-admin/assets/sandbox-preview.js",
+    "landicy-private/src/ScriptPreview.php",
+    "public_html/landicy-admin/assets/imported-editor.js",
     "landicy-private/src/Views.php",
-    "public_html/landicy-admin/index.php"
+    "public_html/landicy-admin/index.php",
+    "public_html/landicy-admin/assets/canvas-tools.js",
+    "public_html/landicy-admin/assets/editor.js"
   ]
 }
