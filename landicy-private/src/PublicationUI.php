@@ -37,6 +37,7 @@ final class PublicationUI {
         if($action==='deploy-confirm'){
             if(!$post||($_POST['confirm_live']??'')!=='1')throw new \RuntimeException('Debes revisar y confirmar antes de publicar.');
             $token=(string)($_POST['token']??'');$plan=Deployment::read($storage,$token,$id,$actor);$target=$targets[$plan['target']]??null;if(!$target)throw new \RuntimeException('Destino no autorizado.');
+            ReviewWorkflow::assertPublishable($storage,$site,\query('SELECT * FROM pages WHERE site_id=? ORDER BY id',[$id])->fetchAll());
             $candidate=Builder::publishPages($site,$pages,$storage,true);
             $plan=Deployment::apply($storage,$token,$id,$actor,$target,(string)($_POST['domain']??''),$candidate);
             try{\db()->beginTransaction();foreach($pages as $p)\query('UPDATE pages SET published_json=?,published_version=? WHERE id=? AND site_id=?',[$p['draft_json'],$p['draft_version'],$p['id'],$id]);\db()->commit();}

@@ -107,6 +107,8 @@ try {
         go('login');
     }
 
+    if ($action === 'ai-settings') \LandiCy\AiUI::settings($user,$post);
+
     if ($action === 'publication-center') \LandiCy\PublicationUI::center($user);
 
     if ($action === 'dashboard') {
@@ -119,12 +121,13 @@ try {
         $sites=array_values(array_filter($sites,static fn($entry)=>DraftTrash::contains(config()['storage'],(int)$entry['id'])===$showTrash));
         Views::start($showTrash?'Papelera de borradores':'Tus sitios', $user);
         echo '<p>Un panel, múltiples proyectos. La publicación produce HTML, CSS, JavaScript y JSON estáticos. · <a href="https://github.com/jerros57/landiCy" target="_blank" rel="noopener noreferrer">LandiCy en GitHub ↗</a></p>';
-        if ($user['role'] === 'superadmin') echo '<p class="actions"><a class="primary button" href="?action=new-site">+ Nuevo sitio</a> <a class="button" href="?action=users">Gestionar usuarios</a> <a class="button success" href="?action=publication-center">Publicar un proyecto…</a></p>';
+        if ($user['role'] === 'superadmin') echo '<p class="actions"><a class="primary button" href="?action=new-site">+ Nuevo sitio</a> <a class="button" href="?action=users">Gestionar usuarios</a> <a class="button" href="?action=ai-settings">Configurar IA</a> <a class="button success" href="?action=publication-center">Publicar un proyecto…</a></p>';
         if($user['role']==='superadmin')echo '<p><a class="button" href="?action=dashboard">Sitios activos</a> <a class="button" href="?action=dashboard&amp;trash=1">Papelera de borradores</a></p>';
         echo '<div class="cards">';
         foreach ($sites as $site) {
             echo '<article class="card"><p class="overline">' . e($site['slug']) . '</p><h2>' . e($site['name']) . '</h2><p>Versión borrador ' . (int) $site['draft_version']
                 . ' · publicada ' . (int) $site['published_version'] . '</p>';
+            $review=\LandiCy\AiStore::read(config()['storage'],'review-'.(int)$site['id'].'.json');if(($review['status']??'')==='submitted')echo '<p class="notice"><a href="?action=ai&amp;id='.(int)$site['id'].'">Revisión solicitada por '.e($review['submitted_name']).'</a></p>';
             if($showTrash)echo '<a class="button" href="?action=draft-restore&amp;id='.(int)$site['id'].'">Restaurar borrador</a>';else{echo '<a class="button" href="?action=site&amp;id='.(int)$site['id'].'">Gestionar →</a>';if($user['role']==='superadmin')echo ' <a class="button" href="?action=site-settings&amp;id='.(int)$site['id'].'">Cambiar nombre</a> <a class="button" href="?action=draft-trash&amp;id='.(int)$site['id'].'">Borrar borrador…</a>';}echo '</article>';
         }
         if (!$sites) echo '<p class="muted">'.($showTrash?'No hay borradores en la papelera.':'Aún no tienes sitios asignados.').'</p>';
@@ -249,14 +252,18 @@ try {
         Views::end(); exit;
     }
 
-    if (in_array($action, ['site-settings','live-copy','publish-review', 'live-site', 'deploy-confirm', 'deploy-rollback', 'draft-trash', 'draft-restore', 'import-live', 'import-visual', 'pages', 'site', 'edit', 'preview', 'publish', 'download', 'scan', 'source', 'code', 'new-page', 'delete-page', 'media-library', 'media', 'import-file', 'import-code'], true)) {
+    if (in_array($action, ['ai','ai-preview','ai-history','site-settings','live-copy','publish-review', 'live-site', 'deploy-confirm', 'deploy-rollback', 'draft-trash', 'draft-restore', 'import-live', 'import-visual', 'pages', 'site', 'edit', 'preview', 'publish', 'download', 'scan', 'source', 'code', 'new-page', 'delete-page', 'media-library', 'media', 'import-file', 'import-code'], true)) {
         $siteId = (int) ($_GET['id'] ?? 0);
         $site = site_or_404($siteId, $user);
+        if($post&&!($action==='ai'&&($_POST['operation']??'')==='generate')){$siteMutationLock=DraftTrash::projectLock(config()['storage'],$siteId);$site=site_or_404($siteId,$user);}
         $page = site_page($siteId);
         if(DraftTrash::contains(config()['storage'],$siteId)&&!in_array($action,['draft-trash','draft-restore'],true)){http_response_code(410);Views::error('Borrador en la papelera','Restaura el proyecto desde la papelera para volver a editarlo.',$user);exit;}
     }
 
     
+    if($post&&isset($siteId,$site))\LandiCy\ReviewWorkflow::watch(config()['storage'],$site,query('SELECT * FROM pages WHERE site_id=? ORDER BY id',[$siteId])->fetchAll(),$user,$action);
+    if(in_array($action,['ai','ai-preview','ai-history'],true))\LandiCy\AiUI::handle($action,$site,$user,$post);
+
     if($action==='site-settings')\LandiCy\SiteIdentity::handle($site,$user,$post);
 
     if(in_array($action,['live-copy','publish-review','live-site','deploy-confirm','deploy-rollback'],true))\LandiCy\PublicationUI::handle($action,$site,$user,$post);
@@ -417,6 +424,7 @@ try {
         if($user['role']==='superadmin')echo '<p><a class="button" href="?action=site-settings&amp;id='.$siteId.'">Cambiar nombre</a> <a class="button" href="?action=draft-trash&amp;id='.$siteId.'">Borrar borrador…</a></p>';
         echo '<p><strong>Borrador:</strong> v' . (int) $page['draft_version'] . ' · <strong>Publicado:</strong> v' . (int) $page['published_version'] . '</p>';
         echo '<div class="actions"><a class="primary button" href="?action=edit&id=' . $siteId . '">Editar bloques</a>';
+        echo '<a class="button primary" href="?action=ai&amp;id='.$siteId.'">IA y revisión</a>';
         echo '<a class="button" href="?action=code&id=' . $siteId . '">Analizar código</a>';
         echo '<a class="button" target="_blank" rel="noopener" href="?action=preview&id=' . $siteId . '">Vista previa</a>';
         if (can_publish($site)) {
@@ -559,7 +567,7 @@ try {
             . '<input type="hidden" name="code_hash" value="'.\LandiCy\CanvasUI::codeHash(config()['storage'],$siteId).'"><input type="hidden" name="theme_hash" value="'.hash('sha256',$site['theme_json']).'"><input type="hidden" name="version" value="' . (int)$page['draft_version'] . '"><input type="hidden" id="blocks-json" name="blocks_json">'
             . '<div class="editor-toolbar"><div class="editor-identity"><a href="?action=site&id=' . $siteId . '" class="editor-back" aria-label="Volver al proyecto">←</a><div><strong>' . e($site['name']) . '</strong><small>' . $pageTitle . ' · v' . (int)$page['draft_version'] . '</small></div></div>'
             . '<div class="editor-toolbar-mid"><span class="editor-tip">Haz clic en una sección para editarla. Doble clic en un texto para escribir.</span><span id="editor-state" role="status" aria-live="polite">' . e(Views::editorStatus()) . '</span></div>'
-            . '<a class="button" href="?action=preview&id=' . $siteId . '&page=' . (int)$page['id'] . '" target="_blank" rel="noopener noreferrer" title="Ver el último borrador guardado">Vista previa</a><button class="primary editor-save" type="submit">Guardar borrador</button></div>'
+            . '<a class="button" href="?action=preview&id=' . $siteId . '&page=' . (int)$page['id'] . '" target="_blank" rel="noopener noreferrer" title="Ver el último borrador guardado">Vista previa</a><a class="button" href="?action=ai&amp;id=' . $siteId . '">IA y revisión</a><button class="primary editor-save" type="submit">Guardar borrador</button></div>'
             . \LandiCy\CanvasUI::controls()
             . '<div class="visual-workspace"><div class="visual-stage">'
             . '<div class="stage-top"><div class="stage-info"><strong>Lienzo del sitio</strong><small>Vista en vivo · ' . $pageTitle . '</small></div>'
@@ -645,6 +653,7 @@ try {
         $publishLock=DraftTrash::projectLock(config()['storage'],$siteId);if(DraftTrash::contains(config()['storage'],$siteId))throw new RuntimeException('El borrador está en la papelera.');
         $allPages = query("SELECT * FROM pages WHERE site_id=? ORDER BY (slug = 'index') DESC, id ASC", [$siteId])->fetchAll();
         $allPages=Pages::listing($allPages,json_decode($site['theme_json'],true)?:[]);
+        \LandiCy\ReviewWorkflow::assertPublishable(config()['storage'],$site,query('SELECT * FROM pages WHERE site_id=? ORDER BY id',[$siteId])->fetchAll());
         Builder::publishPages($site, $allPages, config()['storage']);
         db()->beginTransaction();
         try {

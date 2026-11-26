@@ -1,3 +1,10 @@
+# Módulo IA y revisión — v0.6.8
+
+- Proveedores OpenAI, Claude y Gemini con claves cifradas y permisos/cuotas por sitio y usuario.
+- Propuestas acotadas a archivos seleccionados, saneamiento y validación JavaScript en PHP.
+- Aplicación y deshacer en borradores, revisión de versiones exactas y auditoría de ediciones.
+- No cambia automáticamente ninguna web pública ni requiere migraciones de tablas.
+
 # Reparación de publicación — v0.6.8 (sin incremento de versión)
 
 - Formularios de contacto conservados como controles inactivos en edición y activados al exportar solo para servicios admitidos.

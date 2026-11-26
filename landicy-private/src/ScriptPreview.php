@@ -39,7 +39,8 @@ final class ScriptPreview {
         $runtime=(string)file_get_contents(dirname(__DIR__,2).'/public_html/landicy-admin/assets/sandbox-preview.js');
         $script='<script nonce="'.$nonce.'">window.LANDICY_SNAPSHOT='.json_encode($model,$safe).';'.$runtime.'</script>';
         foreach(self::scripts($manifest,$path) as $asset){$code=(string)file_get_contents(Importer::file($storage,$id,$asset));if(strlen($code)>1048576)continue;$script.='<script nonce="'.$nonce.'">'.str_ireplace('</script','<\\/script',$code)."\n</script>";}
-        $html=str_ireplace('</head>','<style>'.EditorChrome::iconCss().Builder::canvasCss().'</style></head>',$html);
+        $draftCode=DraftCode::read($storage,$id);if(trim($draftCode['js/custom.js']??'')!=='')$script.='<script nonce="'.$nonce.'">'.str_ireplace('</script','<\\/script',$draftCode['js/custom.js'])."\n</script>";
+        $html=str_ireplace('</head>','<style>'.EditorChrome::iconCss().Builder::canvasCss().($draftCode['css/custom.css']??'').'</style></head>',$html);
         return str_ireplace('</body>',$script.'</body>',$html);
     }
     public static function serve(string $storage,int $id,string $path):never {

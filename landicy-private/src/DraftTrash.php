@@ -11,7 +11,7 @@ final class DraftTrash {
         if(is_link($dir))throw new RuntimeException('Papelera insegura.');if($create&&!is_dir($dir)&&!@mkdir($dir,0700)&&!is_dir($dir))throw new RuntimeException('No se pudo preparar la papelera.');return $dir;
     }
     private static function file(string $storage,int $site):string {if($site<1)throw new InvalidArgumentException('Proyecto inválido.');$p=self::folder($storage).'/'.$site.'.json';if(is_link($p))throw new RuntimeException('Registro inseguro.');return $p;}
-    public static function projectLock(string $storage,int $site):mixed {self::file($storage,$site);$path=self::folder($storage,true).'/.site-'.$site.'.lock';if(is_link($path))throw new RuntimeException('Bloqueo inseguro.');$lock=fopen($path,'c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('Proyecto ocupado.');return $lock;}
+    public static function projectLock(string $storage,int $site):mixed {self::file($storage,$site);$path=self::folder($storage,true).'/.site-'.$site.'.lock';if(is_link($path))throw new RuntimeException('Bloqueo inseguro.');static $held=[];if(isset($held[$path])&&is_resource($held[$path]))return $held[$path];$lock=fopen($path,'c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('Proyecto ocupado.');return $held[$path]=$lock;}
     public static function contains(string $storage,int $site):bool {return is_file(self::file($storage,$site));}
     public static function token(array $site,array $pages,bool $trashed):string {return hash('sha256',json_encode([$site['id'],$site['name'],$site['theme_json'],$pages,$trashed],JSON_THROW_ON_ERROR));}
     public static function published(array $pages):bool {foreach($pages as $p)if((int)$p['published_version']>0)return true;return false;}

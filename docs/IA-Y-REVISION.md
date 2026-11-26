@@ -1,0 +1,50 @@
+# IA, revisión y auditoría de LandiCy
+
+La instalación conserva la versión 0.6.8 y agrega el módulo opcional ai-module-1. No hay migraciones de tablas.
+
+## Activación
+
+1. Como superadministrador, abrir **Tus sitios → Configurar IA**.
+2. Elegir OpenAI, Claude o Gemini, introducir una API key y el identificador exacto de un modelo disponible en esa cuenta. No se deduce un modelo ni se realiza una llamada al guardar. Habilitar el proveedor y establecer el máximo de tokens de salida.
+3. En la misma pantalla habilitar los sitios y usuarios asignados que pueden consumir IA. Cada usuario tiene un límite de 1 a 100 solicitudes al día por sitio (UTC). Los intentos fallidos también cuentan. El límite no es un presupuesto monetario: configurar además los límites del proveedor.
+4. Los editores abren **Proyecto → IA y revisión**, seleccionan hasta 8 archivos, describen un cambio y confirman qué archivos se enviarán al proveedor. Solo se envían la solicitud y esos archivos; no se envían toda la base, claves ni historial de otros sitios.
+
+Requiere PHP con cURL, sodium, mbstring, DOM y PDO ya usados por la aplicación. Peast 1.18.3, incluido bajo licencia BSD-3-Clause, valida JavaScript sin ejecutarlo ni instalar Node en el hosting. No se necesitan procesos de IA residentes ni herramientas de shell para el agente.
+
+## Edición
+
+El agente recibe `landicy-private/ai/SKILL.md` como instrucciones del sistema. Es un contrato de contexto; el servidor impone aparte la lista de archivos seleccionados, límites de tamaño, permisos, formato, validación y versiones. No tiene herramientas para ejecutar shell, PHP, SQL, publicar ni leer archivos arbitrarios.
+
+Puede proponer cambios en HTML/CSS importado, incluido index y los componentes de cabecera/pie; bloques nativos en JSON; plantillas y fragmentos nativos; CSS y JavaScript personalizados. Los scripts originales importados siguen siendo fuentes inactivas: el agente implementa el comportamiento pedido en `code/js/custom.js`, que se publica después del runtime. El núcleo de LandiCy no es editable mediante el agente.
+
+Las propuestas muestran el contenido anterior y el resultante saneado, autor, fecha, proveedor, modelo y uso de tokens comunicado por la API. La vista previa de la propuesta no ejecuta scripts ni envía formularios. Tras aceptar, la vista previa JS existente de las páginas importadas ejecuta el JavaScript personalizado en su sandbox opaco y sin conexiones externas. En páginas nativas la vista previa sigue siendo estática; probar el JavaScript publicado en una copia aislada antes de la confirmación final.
+
+La validez sintáctica no garantiza que un diseño o comportamiento sea correcto. El editor debe revisar los cambios. El HTML/CSS conserva los filtros existentes, por lo que recursos y construcciones no admitidos pueden ser eliminados; las diferencias muestran el resultado real. JavaScript válido puede cambiar el comportamiento de la web pública y requiere revisión humana.
+
+Las propuestas conservan el contenido previo para preparar un deshacer revisable. Si los archivos cambiaron después, el deshacer se detiene para no sobrescribir ediciones. Los cambios nativos conservan versiones y autor en revisions. Una propuesta no puede aplicarse dos veces ni reutilizarse en otro sitio.
+
+## Aprobación y publicación
+
+El editor envía la versión guardada al superadministrador. La solicitud aparece en el panel del sitio. El superadministrador puede aprobar esa versión exacta o pedir cambios con un comentario.
+
+Se calcula una huella de páginas, versiones, metadatos del sitio, tema, archivos importados, código y medios. Si cambia cualquier recurso, la aprobación deja de servir. Tanto la compilación como la publicación directa comprueban esa huella para los sitios sujetos al flujo de revisión. La confirmación final del dominio sigue siendo una operación separada; aprobar el contenido no publica automáticamente.
+
+Los sitios sin cambios IA ni solicitud de revisión conservan el flujo previo, reservado al superadministrador. Tras aplicar IA o solicitar revisión, el sitio queda sujeto a aprobación de versiones exactas. Los administradores secundarios conservan edición de sus sitios asignados; la aprobación/publicación corresponde al superadministrador, siguiendo los permisos existentes.
+
+## Auditoría y secretos
+
+`IA y revisión → Auditoría` muestra fecha UTC, usuario, rol, acción y hashes de los recursos modificados. Se registran ediciones manuales, solicitudes/propuestas IA, aplicación/deshacer, envíos a revisión, aprobación/rechazo y operaciones de publicación. Se registra el inicio antes de modificar y el resultado al finalizar. Las propuestas privadas conservan solicitud y diferencias; la auditoría enlaza sus identificadores.
+
+La cadena HMAC permite detectar alteraciones de entradas, pero no sustituye almacenamiento externo inmutable ni evita que un operador con acceso total elimine un registro completo. Mantener respaldos externos si se requiere retención probatoria. El registro se conserva en un archivo privado; instalaciones con mucho autoguardado deberán vigilar su crecimiento y planificar archivado.
+
+Las claves se cifran con sodium y una clave maestra aleatoria en almacenamiento privado (`storage/ai`), con permisos 0700/0600 en Linux. No se devuelven a la interfaz ni a los modelos. No se guardan respuestas de error crudas del proveedor. Las exportaciones públicas y los ZIP de fuente/actualización excluyen almacenamiento, configuración real, sesiones y credenciales. Respaldar la clave maestra junto con la configuración cifrada en una copia privada cifrada: perderla impide recuperar las claves.
+
+El envío exige consentimiento explícito para los archivos seleccionados. Se rechazan las claves guardadas y algunos patrones de credenciales detectables en la solicitud/contexto/respuesta; esto no sustituye revisar que el contenido seleccionado sea apto para compartir con el proveedor.
+
+## Pruebas y operación
+
+`tests/ai.php` prueba cifrado, cuotas, proveedores mediante respuestas sintéticas, validadores, límites de rutas e integridad. `tests/ui-ai.cjs` recorre el flujo sobre una copia privada con cuentas sintéticas. `tests/ai-workflow.php` exige explícitamente una base SQLite sintética y prueba revisiones, entidades HTML y aprobaciones.
+
+La integración con APIs reales necesita una clave, modelo y saldo válidos del propietario. Las pruebas de desarrollo no consumen APIs ni envían contenido real. Una cuenta de ChatGPT, Claude o Gemini de uso personal no implica que haya saldo para su API.
+
+Contratos consultados: [OpenAI Responses](https://developers.openai.com/api/reference/resources/responses/methods/create), [Claude Messages](https://platform.claude.com/docs/en/api/messages/create), [Gemini generateContent](https://aistudio.google.com/api-reference/generate-content). Endpoints HTTPS fijos, sin redirecciones y con verificación TLS.
