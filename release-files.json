@@ -282,16 +282,18 @@
     "public_html/landicy-admin/assets/ai-chat.css",
     "public_html/landicy-admin/assets/ai-chat.js",
     "tests/ai-chat.php",
-    "tests/ui-ai-chat.cjs"
+    "tests/ui-ai-chat.cjs",
+    "tests/chat-widget.php",
+    "tests/ui-chat-widget.cjs"
   ],
   "update": [
+    "landicy-private/src/Access.php",
     "landicy-private/src/AiChat.php",
     "landicy-private/src/AiChatUI.php",
-    "public_html/landicy-admin/assets/ai-chat.css",
-    "public_html/landicy-admin/assets/ai-chat.js",
-    "landicy-private/src/Access.php",
     "landicy-private/src/AiUI.php",
     "landicy-private/src/Views.php",
+    "public_html/landicy-admin/assets/ai-chat.css",
+    "public_html/landicy-admin/assets/ai-chat.js",
     "public_html/landicy-admin/index.php",
     "MANIFEST.json"
   ]

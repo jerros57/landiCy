@@ -252,7 +252,7 @@ try {
         Views::end(); exit;
     }
 
-    if (in_array($action, ['ai-chat','ai','ai-preview','ai-history','site-settings','live-copy','publish-review', 'live-site', 'deploy-confirm', 'deploy-rollback', 'draft-trash', 'draft-restore', 'import-live', 'import-visual', 'pages', 'site', 'edit', 'preview', 'publish', 'download', 'scan', 'source', 'code', 'new-page', 'delete-page', 'media-library', 'media', 'import-file', 'import-code'], true)) {
+    if (in_array($action, ['ai-chat-status','ai-chat','ai','ai-preview','ai-history','site-settings','live-copy','publish-review', 'live-site', 'deploy-confirm', 'deploy-rollback', 'draft-trash', 'draft-restore', 'import-live', 'import-visual', 'pages', 'site', 'edit', 'preview', 'publish', 'download', 'scan', 'source', 'code', 'new-page', 'delete-page', 'media-library', 'media', 'import-file', 'import-code'], true)) {
         $siteId = (int) ($_GET['id'] ?? 0);
         $site = site_or_404($siteId, $user);
         if($post&&!(($action==='ai'&&($_POST['operation']??'')==='generate'||$action==='ai-chat'))){$siteMutationLock=DraftTrash::projectLock(config()['storage'],$siteId);$site=site_or_404($siteId,$user);}
@@ -262,6 +262,7 @@ try {
 
     
     if($post&&isset($siteId,$site))\LandiCy\ReviewWorkflow::watch(config()['storage'],$site,query('SELECT * FROM pages WHERE site_id=? ORDER BY id',[$siteId])->fetchAll(),$user,$action);
+    if($action==='ai-chat-status'){if($post){http_response_code(405);exit;}header('Content-Type: application/json; charset=utf-8');echo json_encode(['enabled'=>\LandiCy\AiChat::enabled(config()['storage'],$siteId,$user)]);exit;}
     if($action==='ai-chat')\LandiCy\AiChatUI::handle($site,$user,$post);
     if(in_array($action,['ai','ai-preview','ai-history'],true))\LandiCy\AiUI::handle($action,$site,$user,$post);
 
@@ -425,7 +426,8 @@ try {
         if($user['role']==='superadmin')echo '<p><a class="button" href="?action=site-settings&amp;id='.$siteId.'">Cambiar nombre</a> <a class="button" href="?action=draft-trash&amp;id='.$siteId.'">Borrar borrador…</a></p>';
         echo '<p><strong>Borrador:</strong> v' . (int) $page['draft_version'] . ' · <strong>Publicado:</strong> v' . (int) $page['published_version'] . '</p>';
         echo '<div class="actions"><a class="primary button" href="?action=edit&id=' . $siteId . '">Editar bloques</a>';
-        echo '<a class="button primary" href="?action=ai&amp;id='.$siteId.'">IA y revisión</a><a class="button" href="?action=ai-chat&amp;id='.$siteId.'">Chat IA</a>';
+        echo '<a class="button primary" href="?action=ai&amp;id='.$siteId.'">IA y revisión</a>';
+        if(\LandiCy\AiChat::enabled(config()['storage'],$siteId,$user))echo '<a class="button" href="?action=ai-chat&amp;id='.$siteId.'">Chat IA</a>';
         echo '<a class="button" href="?action=code&id=' . $siteId . '">Analizar código</a>';
         echo '<a class="button" target="_blank" rel="noopener" href="?action=preview&id=' . $siteId . '">Vista previa</a>';
         if (can_publish($site)) {

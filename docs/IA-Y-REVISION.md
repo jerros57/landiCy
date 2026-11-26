@@ -60,3 +60,13 @@ Si una propuesta anterior sigue pendiente y corresponde al borrador actual, su c
 Límites: 50 intercambios por conversación y 100 conversaciones por usuario/sitio. El contexto de API es reciente, no memoria ilimitada. Las cuotas diarias existentes se comparten con las solicitudes de IA anteriores; errores de proveedor también consumen un intento. Las respuestas de error no exponen diagnósticos crudos ni claves. La conversación no aplica ni publica cambios: cada respuesta con cambios enlaza a las diferencias, aceptación al borrador, revisión del superadministrador y confirmación de publicación existentes.
 
 El chat solo se instala en el administrador de LandiCy. No agrega un bot de atención a visitantes a las páginas públicas ni añade scripts a sus exportaciones. Las pruebas de conversación y navegador usan transportes simulados y datos sintéticos, sin consumo real de APIs.
+
+## Burbuja de chat y activación administrativa
+
+El acceso principal es una burbuja fija en la esquina inferior derecha, con ventana compacta, cabecera LandiCy, mensajes y cuadro de escritura inferior. Está disponible en las páginas del proyecto y los editores nativo/importado que tengan contexto de sitio. El panel general sin un sitio seleccionado no muestra una burbuja asociada a otro proyecto.
+
+Solo se renderiza si concurren todas estas condiciones: usuario autenticado y asignado al sitio; IA habilitada para ese sitio y usuario por el superadministrador; al menos un proveedor admitido habilitado con API key no vacía y modelo configurado. El superadministrador también debe estar autorizado en los permisos IA del sitio. Guardar una clave sin habilitar el proveedor y el acceso del usuario/sitio no basta. No se comprueba el saldo o la validez remota de una clave haciendo una llamada automática: el primer envío real depende del proveedor.
+
+Sin esas condiciones se ocultan la burbuja y los enlaces de entrada al chat, y la ruta directa rechaza GET/POST con 403, conservando las conversaciones previas. Antes de abrir la ventana se vuelve a comprobar el acceso. Mientras la página está visible se revisa cada 30 segundos y al recuperar el foco: si se revoca el permiso, se desactiva el proveedor o se quita la clave, la burbuja y ventana se retiran. Después de habilitar IA en una página que no la tenía, recargar esa página para que aparezca.
+
+Las claves no se incluyen en atributos HTML, JavaScript ni respuestas de estado. La ruta de comprobación solo devuelve un booleano. Los controles de envío, propuestas, aprobación y auditoría siguen en el servidor. Esta presentación pertenece al administrador de LandiCy y no modifica las webs públicas.

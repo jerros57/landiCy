@@ -1,3 +1,10 @@
+# Burbuja de chat y autorización — v0.6.8
+
+- Chat flotante inferior derecho, ventana compacta y escritura inferior.
+- Oculto sin proveedor/key/modelo activo y autorización explícita del usuario/sitio.
+- Ruta directa bloqueada y retirada de la burbuja al revocar el acceso.
+- Sin cambios en webs públicas ni migraciones.
+
 # Chat conversacional — v0.6.8
 
 - Conversaciones privadas por usuario y sitio, historial y respuestas sin cambios obligatorios.

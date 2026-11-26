@@ -21,28 +21,47 @@
   });
   const site = document.body.dataset.chatSite;
   if (!site || !/^\d+$/.test(site)) return;
-  const toolbar = document.querySelector('.editor-toolbar');
-  if (!toolbar) return;
   const launch = document.createElement('button');
-  launch.type = 'button'; launch.className = 'button lcy-chat-launch'; launch.textContent = 'Chat IA';
-  launch.setAttribute('aria-expanded', 'false'); launch.setAttribute('aria-controls', 'lcy-chat-drawer');
-  let drawer;
-  launch.addEventListener('click', () => {
+  launch.type = 'button'; launch.className = 'lcy-chat-launch';
+  launch.setAttribute('aria-label', 'Abrir chat de LandiCy'); launch.title = 'Chat de LandiCy';
+  const icon = document.createElement('span'); icon.className = 'lcy-chat-launch-icon'; icon.textContent = '◈'; icon.setAttribute('aria-hidden', 'true');
+  launch.append(icon); launch.setAttribute('aria-expanded', 'false'); launch.setAttribute('aria-controls', 'lcy-chat-drawer');
+  let drawer, unavailable = false, checking = false;
+  const removeChat = () => { unavailable = true; drawer?.remove(); launch.remove(); clearInterval(timer); };
+  const checkAccess = async () => {
+    try {
+      const response = await fetch('?action=ai-chat-status&id=' + encodeURIComponent(site), {credentials:'same-origin', cache:'no-store', headers:{Accept:'application/json'}});
+      if (!response.ok || !(await response.json()).enabled) { removeChat(); return false; }
+      return true;
+    } catch { removeChat(); return false; }
+  };
+  const closeChat = () => { drawer?.close(); launch.setAttribute('aria-expanded', 'false'); launch.focus(); };
+  launch.addEventListener('click', async () => {
+    if (checking || unavailable) return;
+    if (drawer?.open) { closeChat(); return; }
+    checking = true; launch.disabled = true;
+    const allowed = await checkAccess(); checking = false; launch.disabled = false;
+    if (!allowed) return;
     if (!drawer) {
       drawer = document.createElement('dialog'); drawer.id = 'lcy-chat-drawer'; drawer.className = 'lcy-chat-drawer';
       drawer.setAttribute('aria-label', 'Chat de LandiCy');
       const bar = document.createElement('div'); bar.className = 'lcy-chat-drawer-bar';
-      const title = document.createElement('strong'); title.textContent = 'Asistente de LandiCy';
-      const close = document.createElement('button'); close.type = 'button'; close.textContent = 'Cerrar';
-      close.addEventListener('click', () => { drawer.close(); launch.setAttribute('aria-expanded', 'false'); launch.focus(); });
-      bar.append(title, close);
+      const brand = document.createElement('div'); brand.className = 'lcy-chat-brand';
+      const mark = document.createElement('span'); mark.className = 'lcy-chat-avatar'; mark.textContent = '◈'; mark.setAttribute('aria-hidden', 'true');
+      const title = document.createElement('strong'); title.textContent = 'LandiCy';
+      const caption = document.createElement('small'); caption.textContent = 'Asistente de tu sitio';
+      const names = document.createElement('div'); names.append(title, caption); brand.append(mark, names);
+      const close = document.createElement('button'); close.type = 'button'; close.textContent = '×'; close.setAttribute('aria-label', 'Cerrar chat');
+      close.addEventListener('click', closeChat); bar.append(brand, close);
       const frame = document.createElement('iframe'); frame.title = 'Conversación con LandiCy';
       frame.src = '?action=ai-chat&id=' + encodeURIComponent(site) + '&embedded=1';
       drawer.append(bar, frame); document.body.append(drawer);
       drawer.addEventListener('cancel', () => launch.setAttribute('aria-expanded', 'false'));
     }
-    if (drawer.open) { drawer.close(); launch.setAttribute('aria-expanded', 'false'); }
-    else { drawer.show(); launch.setAttribute('aria-expanded', 'true'); }
+    drawer.show(); launch.setAttribute('aria-expanded', 'true');
   });
-  toolbar.append(launch);
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && drawer?.open) { event.preventDefault(); closeChat(); } });
+  const timer = setInterval(() => { if (!document.hidden && !unavailable && !checking) void checkAccess(); }, 30000);
+  window.addEventListener('focus', () => { if (!unavailable && !checking) void checkAccess(); });
+  document.body.append(launch);
 })();

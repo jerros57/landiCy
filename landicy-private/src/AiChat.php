@@ -7,6 +7,20 @@ use RuntimeException;
 
 /** Conversations are private to one editor and one assigned site. Models have no tools. */
 final class AiChat {
+    public static function allowed(array $settings,int $site,array $user,bool $assigned):bool {
+        if($site<1||!$assigned||!in_array($user['role']??'', ['superadmin','admin','editor'],true))return false;
+        try{AiStore::grant($settings,$site,(int)$user['id']);}catch(\RuntimeException){return false;}
+        foreach($settings['providers']??[] as $key=>$cfg)if(isset(AiProvider::PROVIDERS[$key])&&!empty($cfg['enabled'])&&trim((string)($cfg['key']??''))!==''&&preg_match('/^[A-Za-z0-9._-]{1,100}$/D',(string)($cfg['model']??'')))return true;
+        return false;
+    }
+    public static function enabled(string $storage,int $site,array $user):bool {
+        if($site<1||empty($user['id']))return false;
+        $settings=AiStore::settings($storage);
+        if(!self::allowed($settings,$site,$user,true))return false;
+        if(!\query('SELECT 1 FROM sites WHERE id=?',[$site])->fetchColumn()||DraftTrash::contains($storage,$site))return false;
+        $assigned=$user['role']==='superadmin'||(bool)\query('SELECT 1 FROM site_users WHERE site_id=? AND user_id=?',[$site,$user['id']])->fetchColumn();
+        return self::allowed($settings,$site,$user,$assigned);
+    }
     public static function create(string $storage,int $site,array $user):array {
         $creationLock=AiStore::lock($storage,'chat-create-'.$site.'-'.(int)$user['id']);
         if(count(self::listing($storage,$site,(int)$user['id']))>=100)throw new RuntimeException('Límite de 100 conversaciones por usuario y sitio alcanzado. El historial se conserva.');
