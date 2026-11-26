@@ -5,7 +5,7 @@ namespace LandiCy;
 use InvalidArgumentException;
 use RuntimeException;
 final class SiteIdentity {
-    public const UPDATE_SQL='UPDATE sites SET name=? WHERE id=? AND BINARY name = BINARY ?';
+    public const UPDATE_SQL='UPDATE sites SET name=? WHERE id=? AND BINARY CONVERT(name USING utf8mb4) = BINARY CONVERT(? USING utf8mb4)';
     public static function name(string $name):string {
         if(preg_match('//u',$name)!==1||preg_match('/[\x00-\x1f\x7f]/u',$name))throw new InvalidArgumentException('El nombre debe ser texto válido, sin saltos de línea ni caracteres de control.');$name=trim($name);if(strlen($name)>480)throw new InvalidArgumentException('Nombre: máximo 120 caracteres.');
         $length=function_exists('mb_strlen')?mb_strlen($name,'UTF-8'):preg_match_all('/./us',$name);

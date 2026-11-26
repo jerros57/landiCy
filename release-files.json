@@ -1,5 +1,5 @@
 {
-  "version": "0.6.7",
+  "version": "0.6.8",
   "source": [
     ".gitignore",
     "CHANGELOG.md",
@@ -100,11 +100,7 @@
     "tests/v067-db.php"
   ],
   "update": [
-    "landicy-private/src/PublicationDestinations.php",
     "landicy-private/src/SiteIdentity.php",
-    "landicy-private/src/Deployment.php",
-    "landicy-private/src/PublicationUI.php",
-    "landicy-private/src/Access.php",
     "landicy-private/src/Views.php",
     "public_html/landicy-admin/index.php"
   ]

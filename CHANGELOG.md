@@ -1,3 +1,9 @@
+# v0.6.8 — 2026-11-26
+
+- Corregida la falsa detección de cambios simultáneos al renombrar sitios cuyos nombres están almacenados en latin1 y se leen mediante una conexión UTF-8.
+- Comparación binaria tras convertir ambos operandos a UTF-8; se mantienen CSRF, token de estado y protección de concurrencia.
+- Pruebas de SQL en tablas temporales utf8mb4 y latin1 con nombres que contienen guiones largos y acentos. Sin migración de tablas.
+
 # v0.6.7 — 2026-11-25
 
 - Centro de publicación: el superadministrador elige proyecto activo y dominio verificado, sin vincular cada copia manualmente en el hosting.
