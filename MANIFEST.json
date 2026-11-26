@@ -1,17 +1,10 @@
 {
-  "version": "0.6.5",
-  "baseline_version": "0.6.4",
+  "version": "0.6.6",
+  "baseline_version": "0.6.5",
   "database_migration": false,
   "hash_algorithm": "SHA-256",
   "manifest_integrity": "MANIFEST.json is covered by the externally hashed source ZIP.",
   "update_files": [
-    "landicy-private/src/Deployment.php",
-    "landicy-private/src/PublicationUI.php",
-    "landicy-private/src/Access.php",
-    "landicy-private/src/Builder.php",
-    "landicy-private/src/Importer.php",
-    "public_html/landicy-admin/assets/canvas-tools.js",
-    "public_html/landicy-admin/assets/editor.js",
     "public_html/landicy-admin/assets/imported-editor.js",
     "landicy-private/src/Views.php",
     "public_html/landicy-admin/index.php"
@@ -22,35 +15,35 @@
       "sha256": "64bd74a68dd9e6fafc10359cc7f6f38e6f1fd793755a0dd954d6724ee2c9a8c9",
       "bytes": 178,
       "update": false,
-      "baseline_sha256": "203804a160553d2b2538a647cec72b4168b666dacfd22934fe3da53476d18e4f"
+      "baseline_sha256": "64bd74a68dd9e6fafc10359cc7f6f38e6f1fd793755a0dd954d6724ee2c9a8c9"
     },
     {
       "file": "CHANGELOG.md",
-      "sha256": "b2982aa791d23f34ec735e330bb1874846fc972e7a3b67af0ceb21198173f7ee",
-      "bytes": 7387,
+      "sha256": "7890d9e9d120b37ad8af14d352da3b7797eb16ae7c6a3f2d1bc0abda7e2b8df1",
+      "bytes": 7896,
       "update": false,
-      "baseline_sha256": "f4df5c992edb855f821f7b23b4888567d0a3136cf761168b0b40ede70b850e0c"
+      "baseline_sha256": "b2982aa791d23f34ec735e330bb1874846fc972e7a3b67af0ceb21198173f7ee"
     },
     {
       "file": "IMPLEMENTACION.md",
-      "sha256": "acb8bbf666126fdab3b5f8386758fcaa6688858a7c61730b070f36c739626190",
-      "bytes": 2591,
+      "sha256": "6e270c4f63b8276afa92221a8e11048879a968c75a4b84f60c85948002d2203b",
+      "bytes": 2965,
       "update": false,
-      "baseline_sha256": "d36848848aa9ec450ce752674609c5f5243a6df2aaec182830753c30029a00be"
+      "baseline_sha256": "acb8bbf666126fdab3b5f8386758fcaa6688858a7c61730b070f36c739626190"
     },
     {
       "file": "INSTALL.md",
-      "sha256": "f6d3b4bf8652fbdc08e26cf07c44599c1f939c3a425b780b4b4c5d9b5048d8ad",
+      "sha256": "9244ca818dfedc703d7c6ae3d9afca9c62e3080f65287ad58c1be5f3b541abce",
       "bytes": 1888,
       "update": false,
-      "baseline_sha256": "0b8b9fdaa36f6b2c4efb0d03e159fe1bdb3d742662b07a28354685cdd8c98139"
+      "baseline_sha256": "f6d3b4bf8652fbdc08e26cf07c44599c1f939c3a425b780b4b4c5d9b5048d8ad"
     },
     {
       "file": "README.md",
-      "sha256": "09235daeab12fe0052f50636ba92cbf204887bf79474ae7299d10a4176cffe55",
+      "sha256": "b8ded551b8de7ed3caf5e9eb8af1a821284eda9edf0e8120aacef7ba2a96e05a",
       "bytes": 2074,
       "update": false,
-      "baseline_sha256": "5a2aa486ae2e521a396827a3d7ecec282625ad5ac06cb31f93c0da5c62f9943e"
+      "baseline_sha256": "09235daeab12fe0052f50636ba92cbf204887bf79474ae7299d10a4176cffe55"
     },
     {
       "file": "ROADMAP.md",
@@ -61,24 +54,24 @@
     },
     {
       "file": "ROLLBACK.md",
-      "sha256": "dcc27072e34fb849350106d20be01d1531a663931ab5226f24d51d8d7304d2a6",
+      "sha256": "b224ebaa0dfaec99444302f9c6373ede57034b3ded716af59057da809b777f56",
       "bytes": 1266,
       "update": false,
-      "baseline_sha256": "c3f310aa331496f75ad238a7b08435bd27bd651519dd3d46f024c9a7ac3cdcef"
+      "baseline_sha256": "dcc27072e34fb849350106d20be01d1531a663931ab5226f24d51d8d7304d2a6"
     },
     {
       "file": "TEST-RESULTS.md",
-      "sha256": "c3900c1d8f9ec624dc8aa5c1754e5c6ecbc9d61bf3a3c163df2cc50db3b02a6a",
-      "bytes": 1325,
+      "sha256": "b981340269f07ff3124162cb2567ec0562cd12391d860ca78fc3bed180883d8e",
+      "bytes": 1759,
       "update": false,
-      "baseline_sha256": "8b895d74a46a23d78b6784067c4a4c194bfe5a9e8e569d4848b1279cd991aa3f"
+      "baseline_sha256": "c3900c1d8f9ec624dc8aa5c1754e5c6ecbc9d61bf3a3c163df2cc50db3b02a6a"
     },
     {
       "file": "VERSION",
-      "sha256": "34bf52562bae401de106933a7565c9d3a5c8dc83c04b0b29492dd3f6f3983b7a",
+      "sha256": "986d95a92d1538ad7a755e6776e7bf62e90e6deb9c26c5aecc40e3a0346daee6",
       "bytes": 6,
       "update": false,
-      "baseline_sha256": "20c121886eb4f762044c6507745f6494525432ac22b41f5a73a8e5bf15b8b90e"
+      "baseline_sha256": "34bf52562bae401de106933a7565c9d3a5c8dc83c04b0b29492dd3f6f3983b7a"
     },
     {
       "file": "landicy-private/CONTRIBUTING.md",
@@ -117,10 +110,10 @@
     },
     {
       "file": "landicy-private/README.md",
-      "sha256": "c1b44d673c759b7d62c8bccb590f793132ac7aeb3f21ec3a78a270782eb5eb64",
+      "sha256": "5464475161ca254f04dcc7d6cfe0336617e83400fdfc7cc63bcf7bb455e53af6",
       "bytes": 390,
       "update": false,
-      "baseline_sha256": "54ee93527358bff8c7599310b3b0ced9a9b6709469908848278b1c120090def7"
+      "baseline_sha256": "c1b44d673c759b7d62c8bccb590f793132ac7aeb3f21ec3a78a270782eb5eb64"
     },
     {
       "file": "landicy-private/bin/create-admin.php",
@@ -224,15 +217,15 @@
       "file": "landicy-private/src/Access.php",
       "sha256": "5cff93471ade02d123aa8465d4cc5ae328a689b812dde5d37f4f3785cdf5b9ad",
       "bytes": 839,
-      "update": true,
-      "baseline_sha256": "c96145c1fe2641a755f29a147f6f5524644066326af3c18e942c54956aec6cef"
+      "update": false,
+      "baseline_sha256": "5cff93471ade02d123aa8465d4cc5ae328a689b812dde5d37f4f3785cdf5b9ad"
     },
     {
       "file": "landicy-private/src/Builder.php",
       "sha256": "04f365383e4a853f5dc6a22d5266103fefa310cad09e5fb265ef72cdaaa456ea",
       "bytes": 49011,
-      "update": true,
-      "baseline_sha256": "d5713fe41ab646e654fd58d213b3f71abc5590b59958bbde52f3f76b3629c13e"
+      "update": false,
+      "baseline_sha256": "04f365383e4a853f5dc6a22d5266103fefa310cad09e5fb265ef72cdaaa456ea"
     },
     {
       "file": "landicy-private/src/DraftCode.php",
@@ -259,8 +252,8 @@
       "file": "landicy-private/src/Importer.php",
       "sha256": "b0366e4cf6d91de51fd776012baf8b85a8b739550976eb171e411ab9bb841b22",
       "bytes": 23702,
-      "update": true,
-      "baseline_sha256": "a099c373f1d5dc2ee19d27029b6b8849659dd072d46beeeca29fd956b9ddb22b"
+      "update": false,
+      "baseline_sha256": "b0366e4cf6d91de51fd776012baf8b85a8b739550976eb171e411ab9bb841b22"
     },
     {
       "file": "landicy-private/src/Layout.php",
@@ -313,10 +306,10 @@
     },
     {
       "file": "landicy-private/src/Views.php",
-      "sha256": "20a9a6885afa8e84913f3d96893b249dc291301bd0bbe60ba71ad55d6dda2d5f",
+      "sha256": "a2dd549cfb2a0fb3e588f17460c310b88e6bc25565ae306f4270d833f7082773",
       "bytes": 2907,
       "update": true,
-      "baseline_sha256": "d191b974b55b02e4cc296c4fcac95d69e5e63329a61114650ba1764464bd23a5"
+      "baseline_sha256": "20a9a6885afa8e84913f3d96893b249dc291301bd0bbe60ba71ad55d6dda2d5f"
     },
     {
       "file": "landicy-private/src/bootstrap.php",
@@ -350,15 +343,15 @@
       "file": "public_html/landicy-admin/assets/editor.js",
       "sha256": "4d812f6001659a2a4d6405166d3c0a11532520c44b74ea9c3096d8f1e427076f",
       "bytes": 66533,
-      "update": true,
-      "baseline_sha256": "4a5d9f859bfa4abdd98bd5542bfe3f503f9fd607c7859d007c3a7b2ebb5f7d0b"
+      "update": false,
+      "baseline_sha256": "4d812f6001659a2a4d6405166d3c0a11532520c44b74ea9c3096d8f1e427076f"
     },
     {
       "file": "public_html/landicy-admin/assets/imported-editor.js",
-      "sha256": "6f31107554a44e9f36256f23d50432fc2e2340ac2c27f9adb58215e259cd4f49",
-      "bytes": 24838,
+      "sha256": "7208951ed5f21a3c1f2c9f84eb1833ce9819b3758ab0250b0b2aa8a8b31b85e4",
+      "bytes": 26010,
       "update": true,
-      "baseline_sha256": "048482f93583a44c4c4a0e3f0297244d5f97c0c637ec1f12eaca9df107f341f3"
+      "baseline_sha256": "6f31107554a44e9f36256f23d50432fc2e2340ac2c27f9adb58215e259cd4f49"
     },
     {
       "file": "public_html/landicy-admin/assets/landicy-mark.svg",
@@ -383,17 +376,17 @@
     },
     {
       "file": "public_html/landicy-admin/index.php",
-      "sha256": "c7bfe596f2a4dddc78ba02433a07c9ce8c2344ad4c99a5201a0babe20f363601",
+      "sha256": "195f5a261caa88d31703ac7c489f6e0257513e832b3b3f6f59eb38f89655e840",
       "bytes": 85104,
       "update": true,
-      "baseline_sha256": "1e12e82dc6b1bb93cea18741fb9b7d9b9c1b5fc5ce20d4de35a0b432077ada5d"
+      "baseline_sha256": "c7bfe596f2a4dddc78ba02433a07c9ce8c2344ad4c99a5201a0babe20f363601"
     },
     {
       "file": "release-files.json",
-      "sha256": "6cdb53500cef98112181b1e4d835ccb4bbaaff9a9d229079a51277aeb00ded7b",
-      "bytes": 3808,
+      "sha256": "755f1518bf53656fb44369313b2218ebbea28f642f585592185b489981e73208",
+      "bytes": 3498,
       "update": false,
-      "baseline_sha256": "1708c1fb30449ddebb4e780099835bc03169dd147af2c824ad2f5b4beb622847"
+      "baseline_sha256": "6cdb53500cef98112181b1e4d835ccb4bbaaff9a9d229079a51277aeb00ded7b"
     },
     {
       "file": "tests/http.php",
@@ -502,10 +495,10 @@
     },
     {
       "file": "tools/package-release.ps1",
-      "sha256": "9658fc947fae0ce08d9c555cf5ad4e3930d71c8231346da392172a5342d9ff47",
+      "sha256": "8b430fb107a296858dd13c3423837a16f9c3a8a5b7835fe8b0c780fcd6b927a4",
       "bytes": 2654,
       "update": false,
-      "baseline_sha256": "3e6c2a0cb39c15d920414b48f013c760a761c1597dba1ea4ddd4640ae04193da"
+      "baseline_sha256": "9658fc947fae0ce08d9c555cf5ad4e3930d71c8231346da392172a5342d9ff47"
     },
     {
       "file": "landicy-private/src/RichText.php",
@@ -525,8 +518,8 @@
       "file": "public_html/landicy-admin/assets/canvas-tools.js",
       "sha256": "8e82d60263a70ec243068a7c815aaca603e4683d44ca35d2313647a125478b68",
       "bytes": 22782,
-      "update": true,
-      "baseline_sha256": "44d4014c84c91b6c2dad7b2cdf5e416a8bbddb3464ca807010f64016ac2042eb"
+      "update": false,
+      "baseline_sha256": "8e82d60263a70ec243068a7c815aaca603e4683d44ca35d2313647a125478b68"
     },
     {
       "file": "tests/v060.php",
@@ -544,10 +537,10 @@
     },
     {
       "file": "tests/ui-canvas.cjs",
-      "sha256": "f412355459dbab0692285b9a2faa7a522ee04e70f018994525c4e78936c24d16",
-      "bytes": 20152,
+      "sha256": "589d184523b51569608f606977d83b8df77e3b3e70c5b0440a17e8a9633c8fb0",
+      "bytes": 21921,
       "update": false,
-      "baseline_sha256": "cf5b11e1a659ee30258cb6e1bf469bac0d19bcc8c01acfcb2de3cb73105896a7"
+      "baseline_sha256": "f412355459dbab0692285b9a2faa7a522ee04e70f018994525c4e78936c24d16"
     },
     {
       "file": "landicy-private/docs/MANUAL-v060.md",
@@ -623,29 +616,29 @@
       "file": "landicy-private/src/Deployment.php",
       "sha256": "2dc3aeda27a561240c2b6c4f852bda9ed2fddfd59b54c0fc1cb26ebbd1af924b",
       "bytes": 12774,
-      "update": true,
-      "baseline_sha256": null
+      "update": false,
+      "baseline_sha256": "2dc3aeda27a561240c2b6c4f852bda9ed2fddfd59b54c0fc1cb26ebbd1af924b"
     },
     {
       "file": "landicy-private/src/PublicationUI.php",
       "sha256": "012cfa4433ea700157e43eb7c006eeeedb72ee222489ef6a51184a84cbbc844b",
       "bytes": 11063,
-      "update": true,
-      "baseline_sha256": null
+      "update": false,
+      "baseline_sha256": "012cfa4433ea700157e43eb7c006eeeedb72ee222489ef6a51184a84cbbc844b"
     },
     {
       "file": "landicy-private/publish-targets.example.php",
       "sha256": "505b3013bbe1534ca92ba211eb1a02463e06a774f3b4a39398f91539f792837a",
       "bytes": 522,
       "update": false,
-      "baseline_sha256": null
+      "baseline_sha256": "505b3013bbe1534ca92ba211eb1a02463e06a774f3b4a39398f91539f792837a"
     },
     {
       "file": "tests/v065.php",
       "sha256": "2cfeaabec8652f4099e3cc6a7a03e03efc56a44aa8267e1a4b834f8ce62405df",
       "bytes": 7066,
       "update": false,
-      "baseline_sha256": null
+      "baseline_sha256": "2cfeaabec8652f4099e3cc6a7a03e03efc56a44aa8267e1a4b834f8ce62405df"
     }
   ]
 }

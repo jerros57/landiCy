@@ -1,4 +1,4 @@
-# Actualización v0.6.3 → v0.6.5
+# Actualización v0.6.3 → v0.6.6
 
 Verificar rutas canónicas, dominio, base exclusiva y hashes anteriores. Preparar respaldo privado cifrado recuperable y comprobar rollback. Aplicar los cinco update_files de MANIFEST.json. Instalar sandbox-preview.js antes de ScriptPreview.php, seguido de imported-editor.js y Views.php, con index.php al final.
 

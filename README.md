@@ -1,4 +1,4 @@
-# LandiCy v0.6.5
+# LandiCy v0.6.6
 
 Constructor ligero PHP/MySQL/HTML/CSS/JavaScript nativo. AGPL-3.0-or-later con la excepción de salida existente. Mantiene las páginas, permisos, historial, importación y publicación anteriores. No necesita WordPress, React ni un servicio Node.
 

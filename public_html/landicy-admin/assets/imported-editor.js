@@ -26,6 +26,23 @@
   function move(direction){const n=current();if(!n)return;const other=direction<0?n.previousElementSibling:n.nextElementSibling;if(!other)return;direction<0?other.before(n):other.after(n);remember();n.scrollIntoView({block:'nearest'});}
   function duplicate(){const n=current();if(!n||n.hasAttribute('data-lcy-component'))return;const clone=n.cloneNode(true);clone.querySelectorAll('[data-lcy-id]').forEach(x=>delete x.dataset.lcyId);delete clone.dataset.lcyId;delete clone.dataset.lcySelected;n.after(clone);select(clone);remember();}
   function remove(){const n=current();if(!n||n.hasAttribute('data-lcy-component')||!confirm('¿Eliminar este elemento de la copia? Puedes deshacer.'))return;n.remove();selected=null;panel.replaceChildren();remember();}
+  function lineHeightControl(node){
+    const css=frame.contentWindow.getComputedStyle(node),height=parseFloat(css.lineHeight),size=parseFloat(css.fontSize);
+    const value=Number.isFinite(height)&&size>0?String(Math.round(height/size*10000)/10000).replace('.',','):'';
+    const wrap=element('label','Interlineado'),control=element('input');
+    control.type='text';control.inputMode='decimal';control.setAttribute('aria-label','Interlineado');control.placeholder='Original';control.value=value;
+    control.title='Multiplicador del tamaño del texto. Acepta 1,6 o 1.6. Vacío: recuperar el estilo original.';
+    control.addEventListener('input',()=>{
+      const raw=control.value.trim(),normalized=raw.replace(',','.');
+      if(raw!==''&&(!/^\d+(?:[.,]\d+)?$/.test(raw)||!Number.isFinite(Number(normalized))||Number(normalized)<=0||Number(normalized)>10)){
+        control.setCustomValidity('Escribe un número mayor que 0 y hasta 10, por ejemplo 1,6.');return;
+      }
+      control.setCustomValidity('');const before=node.style.lineHeight;
+      if(raw==='')node.style.removeProperty('line-height');else node.style.lineHeight=String(Number(normalized));
+      if(node.style.lineHeight!==before)remember();
+    });
+    wrap.append(control);panel.append(wrap);
+  }
   function inspector(){panel.replaceChildren();const n=current();if(!n)return;panel.append(element('h3','Elemento: '+n.tagName.toLowerCase()));
     const actions=element('div');actions.className='actions';actions.append(button('↑ Mover',()=>move(-1)),button('↓ Mover',()=>move(1)),button('Duplicar',duplicate),button('Eliminar',remove));panel.append(actions);
     panel.append(button('Seleccionar contenedor',()=>{const parent=n.parentElement;if(parent&&!['HTML','BODY'].includes(parent.tagName))select(parent);}));
@@ -38,7 +55,7 @@
     if(n.tagName==='IMG'){choose('Proporción',[['auto','Original'],['1/1','Cuadrada'],['4/3','4:3'],['16/9','16:9'],['3/4','Vertical']],n.style.aspectRatio||'auto',v=>{n.style.aspectRatio=v;n.style.width='100%';n.style.height='auto';});choose('Posición de recorte',[['center','Centro'],['top','Arriba'],['bottom','Abajo'],['left','Izquierda'],['right','Derecha']],n.style.objectPosition||'center',v=>n.style.objectPosition=v);input('Enlace de imagen',n.parentElement.tagName==='A'?n.parentElement.getAttribute('href'):'',v=>{if(!/^(https:\/\/|#[a-z0-9_-]*$|[a-z0-9-]+\.html$)/i.test(v))return;let a=n.parentElement;if(a.tagName!=='A'){a=doc().createElement('a');n.replaceWith(a);a.append(n);}a.href=v;});}
     if(n.tagName==='A')choose('Abrir enlace',[['_self','Misma pestaña'],['_blank','Nueva pestaña']],n.getAttribute('target')||'_self',v=>{n.target=v;n.rel='noopener noreferrer';});
     if(n.tagName==='A')input('Destino del enlace',n.getAttribute('href')||'',v=>{if(/^(https:\/\/|mailto:|tel:|#)/i.test(v)||model.pages.some(p=>p.path===v))n.setAttribute('href',v);});
-    input('Interlineado',n.style.lineHeight||1.6,v=>style('lineHeight',String(Math.max(1,Math.min(3,Number(v))))),'number');input('Espaciado de letras (px)',parseFloat(n.style.letterSpacing)||0,v=>style('letterSpacing',Math.max(-2,Math.min(12,Number(v)))+'px'),'number');
+    lineHeightControl(n);input('Espaciado de letras (px)',parseFloat(n.style.letterSpacing)||0,v=>style('letterSpacing',Math.max(-2,Math.min(12,Number(v)))+'px'),'number');
     const css=frame.contentWindow.getComputedStyle(n);
     input('Color del texto',toHex(css.color),v=>style('color',v),'color');input('Fondo',toHex(css.backgroundColor),v=>style('backgroundColor',v),'color');
     input('Ancho máximo (px)',parseFloat(n.style.maxWidth)||2400,v=>style('maxWidth',Math.max(80,Math.min(2400,Number(v)))+'px'),'number');

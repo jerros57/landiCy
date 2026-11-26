@@ -1,5 +1,5 @@
 {
-  "version": "0.6.5",
+  "version": "0.6.6",
   "source": [
     ".gitignore",
     "CHANGELOG.md",
@@ -94,13 +94,6 @@
     "tests/v065.php"
   ],
   "update": [
-    "landicy-private/src/Deployment.php",
-    "landicy-private/src/PublicationUI.php",
-    "landicy-private/src/Access.php",
-    "landicy-private/src/Builder.php",
-    "landicy-private/src/Importer.php",
-    "public_html/landicy-admin/assets/canvas-tools.js",
-    "public_html/landicy-admin/assets/editor.js",
     "public_html/landicy-admin/assets/imported-editor.js",
     "landicy-private/src/Views.php",
     "public_html/landicy-admin/index.php"

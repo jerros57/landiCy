@@ -1,4 +1,4 @@
-# LandiCy v0.6.5
+# LandiCy v0.6.6
 
 ScriptPreview conserva los recursos HTML del snapshot sin duplicar sus bitmaps y sandbox-preview.js expande los componentes y CSS locales bajo demanda. El resolvedor comprueba origen, acción e ID en URLs del proxy privado. Las variantes explícitas del logo se aplican al cambiar el tema y después de mutaciones heredadas.
 
@@ -17,3 +17,7 @@ Esta corrección queda en Git local y pendiente de instalación; no se modificar
 Deployment aplica una lista explícita de archivos, con revisión privada inmutable, hashes de origen y destino, confirmación nominativa, bloqueo global de publicaciones, respaldo previo comprobado, sustitución atómica por archivo y rollback de cambios parciales. No interpreta rutas o dominios del formulario como destinos. PublicationUI exige superadministrador, CSRF y permisos del proyecto. Builder usa deployment-builds para revisar sin sobrescribir el ZIP compilado anterior. Sitio en línea crea copias mediante Importer::prepareSelectedDirectory, sin recorrer una raíz compartida.
 
 Límites: instalación por archivo, no transacción de todo el sitio. Conserva recursos públicos antiguos; no elimina rutas que el nuevo paquete deja de usar. No reproduce backend ni ejecuta scripts originales no aprobados. El respaldo abarca todos los archivos afectados, no servicios externos o SQL del sitio público. Nuevas rutas requieren autorización explícita en la configuración privada.
+
+## Interlineado v0.6.6
+
+El control importado usa inputMode decimal y normaliza coma o punto a un multiplicador CSS válido. Lee line-height/font-size calculados sin modificar el nodo al seleccionarlo. Rechaza valores incompletos, no finitos o fuera de 0–10 (extremo 0 excluido), conserva el último estilo válido y permite retirar la excepción local vaciando el campo.

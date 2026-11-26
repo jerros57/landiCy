@@ -1,3 +1,10 @@
+# v0.6.6 — 2026-11-25
+
+- Interlineado admite coma y punto decimal, sin validación entera que bloquee el guardado.
+- El inspector muestra el factor real a partir del estilo calculado, incluidos valores heredados o expresados en px. Seleccionar no añade estilos locales.
+- Entradas incompletas o inválidas no cambian el último valor; vaciar el campo recupera el estilo original.
+- Diez regresiones nuevas del editor: 71 comprobaciones de navegador satisfactorias. Sin migración ni cambios de contenido.
+
 # v0.6.5 — 2026-11-25
 
 - Revisar y publicar separa compilación privada de publicación en un dominio verificado.
