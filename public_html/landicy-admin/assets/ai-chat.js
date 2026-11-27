@@ -58,8 +58,10 @@
       drawer.append(bar, frame); document.body.append(drawer);
       drawer.addEventListener('cancel', () => launch.setAttribute('aria-expanded', 'false'));
     }
+    document.dispatchEvent(new Event('landicy-chat-opening'));
     drawer.show(); launch.setAttribute('aria-expanded', 'true');
   });
+  document.addEventListener('landicy-tools-opening',()=>{if(drawer?.open)closeChat();});
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && drawer?.open) { event.preventDefault(); closeChat(); } });
   const timer = setInterval(() => { if (!document.hidden && !unavailable && !checking) void checkAccess(); }, 30000);
   window.addEventListener('focus', () => { if (!unavailable && !checking) void checkAccess(); });

@@ -305,7 +305,7 @@ try {
         \LandiCy\EditorChrome::imported($site,$manifest,$path,$versions);
         $images=array_values(array_filter($manifest['files'],static fn($p)=>preg_match('/\.(png|jpe?g|gif|webp)$/iD',$p)));
         echo '<details class="imported-upload" id="imported-upload"><summary>Añadir imagen a la copia</summary><form method="post" enctype="multipart/form-data">'.csrf_field().'<input type="hidden" name="operation" value="upload"><label>JPEG, PNG, WebP o GIF, máximo 5 MB<input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" required></label><button>Añadir imagen</button></form></details>';
-        echo '<script id="imported-model" type="application/json">'.json_encode(['site'=>$siteId,'path'=>$path,'images'=>$images,'pages'=>$manifest['pages']],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_THROW_ON_ERROR).'</script><script src="assets/imported-editor.js?v=068-p1" defer></script>';
+        echo '<script id="imported-model" type="application/json">'.json_encode(['site'=>$siteId,'path'=>$path,'images'=>$images,'pages'=>$manifest['pages']],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_THROW_ON_ERROR).'</script><script src="assets/imported-editor.js?v=068-ux1" defer></script>';
         Views::end();exit;
     }
 
@@ -425,10 +425,10 @@ try {
         echo '<p><strong>Proyecto:</strong> ' . e($site['slug']) . ' · <strong>Dominio orientativo:</strong> ' . e($site['domain_name'] ?: 'sin definir') . '</p>';
         if($user['role']==='superadmin')echo '<p><a class="button" href="?action=site-settings&amp;id='.$siteId.'">Cambiar nombre</a> <a class="button" href="?action=draft-trash&amp;id='.$siteId.'">Borrar borrador…</a></p>';
         echo '<p><strong>Borrador:</strong> v' . (int) $page['draft_version'] . ' · <strong>Publicado:</strong> v' . (int) $page['published_version'] . '</p>';
-        echo '<div class="actions"><a class="primary button" href="?action=edit&id=' . $siteId . '">Editar bloques</a>';
+        echo '<div class="actions"><a class="primary button" href="?action=edit&id=' . $siteId . '">Editar página</a>';
         echo '<a class="button primary" href="?action=ai&amp;id='.$siteId.'">IA y revisión</a>';
         if(\LandiCy\AiChat::enabled(config()['storage'],$siteId,$user))echo '<a class="button" href="?action=ai-chat&amp;id='.$siteId.'">Chat IA</a>';
-        echo '<a class="button" href="?action=code&id=' . $siteId . '">Analizar código</a>';
+
         echo '<a class="button" target="_blank" rel="noopener" href="?action=preview&id=' . $siteId . '">Vista previa</a>';
         if (can_publish($site)) {
             echo '<a class="button success" href="?action=publish-review&amp;id='.$siteId.'">Revisar y publicar…</a> <a class="button" href="?action=live-site&amp;id='.$siteId.'">Sitio en línea</a>';
@@ -443,7 +443,8 @@ try {
             echo '<a class="page-entry" href="?action=edit&id=' . $siteId . '&page=' . (int)$entry['id'] . '"><strong>' . e($entry['title']) . '</strong><small>/' . e($entry['slug']) . ' · borrador v' . (int)$entry['draft_version'] . '</small><span>Editar →</span></a>';
         }
         echo '</div><p><a class="button" href="?action=new-page&id=' . $siteId . '">+ Añadir página</a></p>';
-        if(Importer::manifest(config()['storage'],$siteId))echo '<p><a class="button primary" href="?action=import-visual&id='.$siteId.'">Editar visualmente la copia importada</a> <a class="button" href="?action=import-code&id='.$siteId.'">Editar HTML importado / convertir texto a bloque</a></p>';
+        echo '<details class="advanced-tools"><summary>Herramientas avanzadas</summary><p><a class="button" href="?action=code&amp;id='.$siteId.'">Código del borrador</a></p>';
+        if(Importer::manifest(config()['storage'],$siteId))echo '<p><a class="button" href="?action=import-code&amp;id='.$siteId.'">Código de la copia importada</a></p>';
         echo '<h2>Reconocer HTML, CSS y JavaScript existentes</h2><p>El escáner identifica archivos, dependencias e inserciones de código. No modifica los originales ni los convierte aún a bloques.</p>';
         if ($user['role'] === 'superadmin') echo '<p><a class="button" href="?action=scan&id=' . $siteId . '">Inventariar desde hosting o ZIP →</a></p>';
         if ($latest) {
@@ -459,7 +460,7 @@ try {
             }
             echo '</tbody></table></div>';
         }
-        Views::end(); exit;
+        echo '</details>';Views::end(); exit;
     }
 
     if ($action === 'new-page') {
@@ -533,7 +534,7 @@ try {
             $blocks = Builder::normalize(json_data((string) ($_POST['blocks_json'] ?? '[]')));
             foreach($blocks as $block)if($block['type']==='imported')Importer::file(config()['storage'],$siteId,$block['path']);
             $json = json_encode($blocks, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-            if(!hash_equals(\LandiCy\CanvasUI::codeHash(config()['storage'],$siteId),(string)($_POST['code_hash']??'')))throw new RuntimeException('El código del sitio cambió. Recarga antes de guardar los cambios visuales.');
+            if(!hash_equals(\LandiCy\CanvasUI::codeHash(config()['storage'],$siteId),(string)($_POST['code_hash']??'')))throw new \LandiCy\DraftConflict('El código del sitio cambió. Recarga antes de guardar los cambios visuales.');
             // Conserva el diseño global mientras se guardan los bloques de esta página.
             $storedTheme=json_decode($site['theme_json'],true)?:[];
             $theme = Builder::normalizeTheme(array_replace($storedTheme,$_POST,['pages'=>$storedTheme['pages']??[]]));
@@ -541,9 +542,9 @@ try {
             db()->beginTransaction();
             try {
                 $locked=query('SELECT theme_json FROM sites WHERE id=? FOR UPDATE',[$siteId])->fetchColumn();
-                if(!hash_equals(hash('sha256',(string)$locked),(string)($_POST['theme_hash']??'')))throw new RuntimeException('La cabecera o el tema cambió en otra página. Recarga antes de guardar.');
+                if(!hash_equals(hash('sha256',(string)$locked),(string)($_POST['theme_hash']??'')))throw new \LandiCy\DraftConflict('La cabecera o el tema cambió en otra página. Recarga antes de guardar.');
                 $stmt = query('UPDATE pages SET draft_json=?, draft_version=draft_version+1, edited_by=? WHERE id=? AND draft_version=?', [$json, $user['id'], $page['id'], $version]);
-                if ($stmt->rowCount() !== 1) throw new RuntimeException('Otro editor actualizó este sitio. Recarga para evitar perder cambios.');
+                if ($stmt->rowCount() !== 1) throw new \LandiCy\DraftConflict('Otro editor actualizó este sitio. Recarga para evitar perder cambios.');
                 if($locked!==$themeJson)Pages::saveHistory(config()['storage'],$siteId,(string)$locked);
                 query('UPDATE sites SET theme_json=? WHERE id=?', [$themeJson, $siteId]);
                 $newVersion = $version + 1;
@@ -638,7 +639,7 @@ try {
         echo '<script id="site-title" type="application/json">' . json_encode((string)$site['name'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) . '</script>';
         echo '<script id="site-media" type="application/json">' . json_encode($media, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) . '</script>';
         echo '<script id="site-id" type="application/json">' . (int)$siteId . '</script>';
-        echo '<script src="assets/editor.js?v=068-p1" defer></script>';
+        echo '<script src="assets/editor.js?v=068-ux1" defer></script>';
         Views::end(); exit;
     }
 
@@ -823,6 +824,6 @@ try {
     $isDb = $ex instanceof PDOException;
     $isPublic = $ex instanceof InvalidArgumentException || $ex instanceof RuntimeException;
     http_response_code($isDb ? 500 : ($isPublic ? 400 : 500));
-    if(\LandiCy\CanvasUI::requested())\LandiCy\CanvasUI::reply(['ok'=>false,'message'=>$isPublic&&!$isDb?$ex->getMessage():'No se pudo guardar el borrador.'], $isDb?500:400);
+    if(\LandiCy\CanvasUI::requested()){ $conflict=$ex instanceof \LandiCy\DraftConflict;$invalid=$ex instanceof InvalidArgumentException;\LandiCy\CanvasUI::reply(['ok'=>false,'code'=>$conflict?'draft_conflict':($invalid?'validation_error':'save_error'),'message'=>$isPublic&&!$isDb?$ex->getMessage():'No se pudo guardar el borrador.'], $isDb?500:($conflict?409:($invalid?422:400))); }
     Views::error('No se completó la operación', $isDb ? 'Error de base de datos. Revisa la instalación o consulta el registro del servidor.' : ($isPublic ? $ex->getMessage() : 'Error inesperado. Consulta el registro del servidor.'), $user ?? null);
 }

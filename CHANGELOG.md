@@ -1,3 +1,10 @@
+# Correcciones de UX — v0.6.8
+
+- Lienzo primero en móvil, herramientas plegables y burbuja sin solapamientos.
+- Recuperación guiada con descarga, comparación y confirmación antes de guardar.
+- Chat listo para escribir desde la primera apertura, con protección de reenvíos.
+- Entrada Editar página unificada y acciones táctiles ampliadas.
+
 # Burbuja de chat y autorización — v0.6.8
 
 - Chat flotante inferior derecho, ventana compacta y escritura inferior.

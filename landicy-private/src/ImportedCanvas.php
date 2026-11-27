@@ -87,7 +87,7 @@ final class ImportedCanvas {
         if(!in_array(strtolower(pathinfo($path,PATHINFO_EXTENSION)),['html','htm'],true))throw new InvalidArgumentException('Solo HTML editable.');
         $dir=rtrim($storage,'/').'/imported/'.$siteId;$lock=fopen($dir.'/.canvas.lock','c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('Borrador ocupado.');
         try{
-            foreach(self::versions($storage,$siteId,$path) as $name=>$hash)if(!isset($versions[$name])||!is_string($versions[$name])||!hash_equals($hash,$versions[$name]))throw new RuntimeException('La página o su cabecera/pie cambió. Recarga para evitar sobrescribir cambios.');
+            foreach(self::versions($storage,$siteId,$path) as $name=>$hash)if(!isset($versions[$name])||!is_string($versions[$name])||!hash_equals($hash,$versions[$name]))throw new \LandiCy\DraftConflict('La página o su cabecera/pie cambió. Recarga para evitar sobrescribir cambios.');
             $html=self::decode($html,$path,$siteId,$manifest);$doc=self::document($html);$x=new \DOMXPath($doc);$writes=[];
             foreach($x->query('//*[@data-lcy-component]') as $node){if(!$extractParts)continue;$part=$node->getAttribute('data-lcy-component');if(!in_array($part,self::PARTS,true)||!in_array($part,$manifest['files'],true))throw new InvalidArgumentException('Componente ajeno.');$writes[$part]=self::inner($node);while($node->firstChild)$node->removeChild($node->firstChild);}
             $writes[$path]=(string)$doc->saveHTML();$previous=[];

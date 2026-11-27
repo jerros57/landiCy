@@ -70,3 +70,15 @@ Solo se renderiza si concurren todas estas condiciones: usuario autenticado y as
 Sin esas condiciones se ocultan la burbuja y los enlaces de entrada al chat, y la ruta directa rechaza GET/POST con 403, conservando las conversaciones previas. Antes de abrir la ventana se vuelve a comprobar el acceso. Mientras la página está visible se revisa cada 30 segundos y al recuperar el foco: si se revoca el permiso, se desactiva el proveedor o se quita la clave, la burbuja y ventana se retiran. Después de habilitar IA en una página que no la tenía, recargar esa página para que aparezca.
 
 Las claves no se incluyen en atributos HTML, JavaScript ni respuestas de estado. La ruta de comprobación solo devuelve un booleano. Los controles de envío, propuestas, aprobación y auditoría siguen en el servidor. Esta presentación pertenece al administrador de LandiCy y no modifica las webs públicas.
+
+## Correcciones de UX del editor
+
+El editor móvil prioriza el lienzo. Ajustes del lienzo permanece plegado inicialmente; Herramientas abre un panel inferior y Volver al lienzo lo cierra. La barra inferior conserva Revisión y un espacio reservado para la burbuja IA, sin cubrir los controles de vista. Los botones de sesión y cierre tienen áreas táctiles mayores y los controles del lienzo aumentan con puntero táctil.
+
+El proyecto ofrece una entrada principal Editar página, válida para páginas nativas e importadas. El código y la importación quedan en Herramientas avanzadas. La vista previa importada se denomina Vista previa; conserva el aislamiento y ejecución de scripts ya existentes en esa vista.
+
+Los conflictos de versión devuelven 409/draft_conflict; los datos rechazados por validación usan 422/validation_error. El editor mantiene el contenido local y ofrece Descargar mis cambios, Ver versión guardada, Recargar conservando copia y Continuar editando. La descarga es JSON de contenido editable, sin CSRF, claves ni sesiones. Es un respaldo de consulta, no un importador automático adicional.
+
+Tras recargar se puede recuperar la copia local en el lienzo. El autoguardado permanece desactivado y hay que revisar las diferencias y permitir expresamente el guardado. Se conservan los tokens de la versión recién cargada; no se reponen hashes/versiones antiguos ni se fuerza una escritura sobre cambios posteriores. Si el servidor cambia otra vez, el control de concurrencia vuelve a detener el guardado. No hay una fusión automática: guardar la copia revisada sustituye el contenido correspondiente y requiere decisión del editor. Si el navegador no puede guardar recuperación local, se bloquea la recarga guiada y se ofrece descargar primero.
+
+El chat muestra el campo de escritura desde la primera apertura, cuando tiene autorización y proveedor activo. La conversación se crea al primer envío válido; un token de inicio impide que reenviar ese formulario cree otra conversación o cobre otra solicitud. Los permisos, consentimiento, cuotas, propuestas y auditoría se conservan.

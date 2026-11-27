@@ -284,16 +284,26 @@
     "tests/ai-chat.php",
     "tests/ui-ai-chat.cjs",
     "tests/chat-widget.php",
-    "tests/ui-chat-widget.cjs"
+    "tests/ui-chat-widget.cjs",
+    "landicy-private/src/DraftConflict.php",
+    "public_html/landicy-admin/assets/editor-ux.js",
+    "public_html/landicy-admin/assets/editor-ux.css",
+    "tests/ui-ux-fixes.cjs"
   ],
   "update": [
-    "landicy-private/src/Access.php",
-    "landicy-private/src/AiChat.php",
+    "landicy-private/src/DraftConflict.php",
+    "public_html/landicy-admin/assets/editor-ux.js",
+    "public_html/landicy-admin/assets/editor-ux.css",
     "landicy-private/src/AiChatUI.php",
-    "landicy-private/src/AiUI.php",
+    "landicy-private/src/EditorChrome.php",
+    "landicy-private/src/ImportedCanvas.php",
     "landicy-private/src/Views.php",
+    "public_html/landicy-admin/assets/admin.css",
     "public_html/landicy-admin/assets/ai-chat.css",
     "public_html/landicy-admin/assets/ai-chat.js",
+    "public_html/landicy-admin/assets/canvas-tools.js",
+    "public_html/landicy-admin/assets/editor.js",
+    "public_html/landicy-admin/assets/imported-editor.js",
     "public_html/landicy-admin/index.php",
     "MANIFEST.json"
   ]

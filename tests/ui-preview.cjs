@@ -64,7 +64,7 @@ async function run() {
     page.on('pageerror', error => errors.push(error.message));
     await page.goto('http://127.0.0.1:18959/');
     await page.frameLocator('#imported-canvas').locator('h1').waitFor();
-    await page.getByRole('button', { name: 'Vista previa con JS', exact: true }).click();
+    await page.locator('#imported-preview-open').click();
     const preview = page.frameLocator('#imported-preview-frame');
     await preview.locator('.h-mosaic').waitFor();
     const settle = () => preview.locator('body').evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -124,7 +124,7 @@ async function run() {
     await page.getByRole('button', { name: 'Volver a editar', exact: true }).click();
     for (const [mode, width] of [['mobile', 390], ['tablet', 768]]) {
       await page.locator('#imported-' + mode).click();
-      await page.getByRole('button', { name: 'Vista previa con JS', exact: true }).click();
+      await page.locator('#imported-preview-open').click();
       await preview.locator('.h-mosaic').waitFor();
       check(Math.abs((await page.locator('#imported-preview-frame').boundingBox()).width - width) <= 1, 'Preview respects ' + mode + ' viewport');
       check(await preview.locator('body').evaluate(body => body.scrollWidth <= innerWidth + 1), 'Preview has no horizontal overflow at ' + width);
