@@ -47,21 +47,18 @@ try {
     if ($action === 'login') {
         if (current_user()) go();
         if ($post) {
-            // Límite sencillo por sesión; complementar con limitación por IP en producción.
-            $attempts = (int) ($_SESSION['login_attempts'] ?? 0);
-            $first = (int) ($_SESSION['login_first'] ?? time());
-            if (time() - $first > 900) { $attempts = 0; $first = time(); }
-            if ($attempts >= 8) throw new RuntimeException('Demasiados intentos. Vuelve a intentarlo pasados 15 minutos.');
             $email = strtolower(trim((string) ($_POST['email'] ?? '')));
+            if(strlen($email)>190||!\LandiCy\LoginThrottle::reserve(config()['storage'],(string)($_SERVER['REMOTE_ADDR']??''),$email)) {
+                http_response_code(429);header('Retry-After: 900');Views::error('Acceso temporalmente limitado','Demasiados intentos. Vuelve a intentarlo pasados 15 minutos.',null);exit;
+            }
             $user = query('SELECT * FROM users WHERE email=?', [$email])->fetch();
-            if ($user && password_verify((string) ($_POST['password'] ?? ''), $user['password_hash'])) {
+            $password=(string)($_POST['password']??'');
+            $valid=password_verify(substr($password,0,200),$user['password_hash']??'$2y$12$mgeM4Q7Fu/rC/A7M6ep2O.ySwxRATgyVW9fEMf/BrFdvBZeViSHCW');
+            if ($user && strlen($password)<=200 && $valid) {
                 session_regenerate_id(true);
-                $_SESSION['user_id'] = (int) $user['id'];
-                $_SESSION['login_attempts'] = 0;
+                $_SESSION = ['user_id'=>(int)$user['id'],'csrf'=>bin2hex(random_bytes(32))];
                 go();
             }
-            $_SESSION['login_first'] = $first;
-            $_SESSION['login_attempts'] = $attempts + 1;
             message('Correo o contraseña incorrectos.');
             go('login');
         }

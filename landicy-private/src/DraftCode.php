@@ -9,7 +9,7 @@ final class DraftCode {
     public static function defaults(): array { return ['html/header-template.html'=>'','html/footer-template.html'=>'','html/header.html'=>'','html/footer.html'=>'','css/custom.css'=>'','js/custom.js'=>'']; }
     public static function path(string $storage, int $siteId): string {
         if ($siteId < 1) throw new InvalidArgumentException('Sitio inválido.');
-        return rtrim($storage, '/') . '/draft-code/' . $siteId . '.json';
+        return PrivateFiles::path($storage, 'draft-code/' . $siteId . '.json');
     }
     public static function read(string $storage, int $siteId): array {
         $file=self::path($storage,$siteId);

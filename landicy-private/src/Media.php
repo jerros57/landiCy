@@ -18,7 +18,7 @@ final class Media {
 
     public static function folder(string $storage, int $siteId): string {
         if ($siteId < 1) throw new InvalidArgumentException('Identificador de sitio inválido.');
-        return rtrim($storage, '/') . '/media/' . $siteId;
+        return PrivateFiles::path($storage, 'media/' . $siteId);
     }
 
     public static function list(string $storage, int $siteId): array {

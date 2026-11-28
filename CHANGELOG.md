@@ -1,3 +1,10 @@
+## Correcciones de seguridad sin cambio de versión (0.6.8)
+
+- Límite persistente y concurrente de acceso por IP, cuenta e IP/cuenta; las cookies nuevas no reinician el contador. Respuesta 429 y Retry-After, sin confiar en X-Forwarded-For. Contadores privados acotados y sin direcciones ni correos en texto claro.
+- Regeneración de sesión y token CSRF al acceder; verificación de contraseña equivalente para cuentas inexistentes.
+- Lectura y escritura de imágenes, importaciones y código de borrador rechazan enlaces simbólicos en componentes intermedios del almacenamiento privado.
+- Pruebas de regresión de seguridad con datos sintéticos; no modifican webs de clientes.
+
 # Correcciones de UX — v0.6.8
 
 - Lienzo primero en móvil, herramientas plegables y burbuja sin solapamientos.

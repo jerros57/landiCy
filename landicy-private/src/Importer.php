@@ -22,7 +22,7 @@ final class Importer {
     }
     private static function directory(string $storage,string $token): string {
         if (!preg_match('/^[a-f0-9]{32}$/D',$token)) throw new InvalidArgumentException('Importación inválida.');
-        return rtrim($storage,'/').'/import-staging/'.$token;
+        return PrivateFiles::path($storage,'import-staging/'.$token);
     }
     public static function prepareDirectory(string $storage,int $owner,string $root,string $relative): array {
         if ($root==='' || !is_dir($root) || is_link($root)) throw new InvalidArgumentException('Configura una raíz scan_root explícita y autorizada.');
@@ -229,14 +229,13 @@ final class Importer {
     }
     public static function manifest(string $storage,int $siteId): array {
         if ($siteId<1) throw new InvalidArgumentException('Sitio inválido.');
-        $file=rtrim($storage,'/').'/imported/'.$siteId.'/manifest.json';
+        $file=PrivateFiles::path($storage,'imported/'.$siteId.'/manifest.json');
         return is_file($file)?(json_decode((string)file_get_contents($file),true)?:[]):[];
     }
     public static function file(string $storage,int $siteId,string $path,?string $token=null,int $owner=0): string {
         $manifest=$token===null?self::manifest($storage,$siteId):self::pending($storage,$token,$owner);
         if (!self::safePath($path) || !in_array($path,$manifest['files']??[],true)) throw new InvalidArgumentException('Archivo fuera de la importación.');
-        $base=$token===null?rtrim($storage,'/').'/imported/'.$siteId:self::directory($storage,$token);
-        $file=$base.'/files/'.$path;
+        $file=PrivateFiles::path($storage,($token===null?'imported/'.$siteId:'import-staging/'.$token).'/files/'.$path);
         if (is_link($file) || !is_file($file)) throw new InvalidArgumentException('Archivo inaccesible.');
         return $file;
     }
