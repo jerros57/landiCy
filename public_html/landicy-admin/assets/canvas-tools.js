@@ -100,8 +100,8 @@
   }
   async save(manual){
    if(this.needsReview){this.a.status('Revisa las diferencias de la copia recuperada antes de guardar.');return;}
-   if(this.busy){this.again=true;return;}if(this.paused&&!manual)return;clearTimeout(this.timer);this.a.serialize();this.a.start?.();
-   const data=new FormData(this.form);data.set('autosave','1');const rev=this.revision;this.busy=true;this.a.status('Guardando…');
+   if(this.busy)return;if(this.paused&&!manual)return;clearTimeout(this.timer);this.a.serialize();this.a.start?.();
+   const data=new FormData(this.form);data.set('autosave','1');const rev=this.revision;this.busy=true;this.form.setAttribute('aria-busy','true');const saveButton=this.form.querySelector('.editor-save'),saveText=saveButton?.textContent;if(saveButton){saveButton.disabled=true;saveButton.textContent='Guardando…';}this.a.status('Guardando…');
    try{
     const response=await fetch(this.form.action||location.href,{method:'POST',body:data,credentials:'same-origin',headers:{Accept:'application/json'}});
     const json=(response.headers.get('content-type')||'').includes('application/json');const result=json?await response.json():null;
@@ -110,7 +110,7 @@
     for(const key of ['version','theme_hash','code_hash','file_versions']){const input=this.form.querySelector('[name="'+key+'"]');if(input&&result[key]!==undefined)input.value=typeof result[key]==='object'?JSON.stringify(result[key]):String(result[key]);}
     const unchanged=rev===this.revision;this.a.saved(unchanged);this.a.status(unchanged?(manual?'Guardado':'Guardado automáticamente')+(result.version?' · v'+result.version:''):'● Hay cambios nuevos sin guardar');this.paused=false;this.recoveryPanel?.remove();
     if(!unchanged||this.again){this.again=false;this.schedule();}
-   }catch(error){this.paused=true;this.a.status(error.kind==='draft_conflict'?'Edición simultánea: conserva y revisa tus cambios.':error.message||'No se pudo guardar.');this.a.failed?.();this.failure(error);}finally{this.busy=false;}
+   }catch(error){this.paused=true;this.a.status(error.kind==='draft_conflict'?'Edición simultánea: conserva y revisa tus cambios.':error.message||'No se pudo guardar.');this.a.failed?.();this.failure(error);}finally{this.busy=false;this.form.removeAttribute('aria-busy');if(saveButton){saveButton.disabled=false;saveButton.textContent=saveText;}}
   }
  }
 

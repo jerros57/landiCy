@@ -1,3 +1,9 @@
+## QA y usabilidad sin cambio de versión (0.6.8)
+
+- Herramientas móviles con foco de teclado contenido, cierre con Escape y estado accesible coherente al cambiar a escritorio.
+- Guardado con botón ocupado y supresión de envíos repetidos durante la misma solicitud, conservando ediciones posteriores.
+- Pruebas de teclado, móvil y guardado lento junto con regresiones existentes.
+
 ## Correcciones de seguridad sin cambio de versión (0.6.8)
 
 - Límite persistente y concurrente de acceso por IP, cuenta e IP/cuenta; las cookies nuevas no reinician el contador. Respuesta 429 y Retry-After, sin confiar en X-Forwarded-For. Contadores privados acotados y sin direcciones ni correos en texto claro.

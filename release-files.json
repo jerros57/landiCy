@@ -292,15 +292,14 @@
     "landicy-private/src/PrivateFiles.php",
     "landicy-private/src/LoginThrottle.php",
     "tests/security.php",
-    "tests/security-http.cjs"
+    "tests/security-http.cjs",
+    "tests/ui-qa.cjs"
   ],
   "update": [
-    "landicy-private/src/PrivateFiles.php",
-    "landicy-private/src/LoginThrottle.php",
-    "landicy-private/src/DraftCode.php",
-    "landicy-private/src/Importer.php",
-    "landicy-private/src/Media.php",
-    "public_html/landicy-admin/index.php",
+    "landicy-private/src/Views.php",
+    "public_html/landicy-admin/assets/canvas-tools.js",
+    "public_html/landicy-admin/assets/editor-ux.css",
+    "public_html/landicy-admin/assets/editor-ux.js",
     "MANIFEST.json"
   ]
 }
