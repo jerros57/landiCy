@@ -1,3 +1,9 @@
+## Galería visual de imágenes sin cambio de versión (0.6.8)
+
+- Selector con miniaturas, búsqueda, ampliación y confirmación para imágenes locales del sitio en editores nativo e importado.
+- Inserción de imagen importada tras elegir el recurso; cancelar no añade elementos.
+- Diálogo accesible en móvil y escritorio, compatible con el panel de herramientas y Escape.
+
 ## Vista previa de iconos sin cambio de versión (0.6.8)
 
 - Conserva los glifos Unicode de CSS al serializar la vista previa aislada con JS, evitando mostrar entidades numéricas en lugar de iconos sociales.

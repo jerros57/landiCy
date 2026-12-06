@@ -302,7 +302,7 @@ try {
         \LandiCy\EditorChrome::imported($site,$manifest,$path,$versions);
         $images=array_values(array_filter($manifest['files'],static fn($p)=>preg_match('/\.(png|jpe?g|gif|webp)$/iD',$p)));
         echo '<details class="imported-upload" id="imported-upload"><summary>Añadir imagen a la copia</summary><form method="post" enctype="multipart/form-data">'.csrf_field().'<input type="hidden" name="operation" value="upload"><label>JPEG, PNG, WebP o GIF, máximo 5 MB<input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif" required></label><button>Añadir imagen</button></form></details>';
-        echo '<script id="imported-model" type="application/json">'.json_encode(['site'=>$siteId,'path'=>$path,'images'=>$images,'pages'=>$manifest['pages']],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_THROW_ON_ERROR).'</script><script src="assets/imported-editor.js?v=068-ux1" defer></script>';
+        echo '<script id="imported-model" type="application/json">'.json_encode(['site'=>$siteId,'path'=>$path,'images'=>$images,'pages'=>$manifest['pages']],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_THROW_ON_ERROR).'</script><script src="assets/imported-editor.js?v=068-gallery1" defer></script>';
         Views::end();exit;
     }
 

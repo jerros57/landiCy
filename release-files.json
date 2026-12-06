@@ -294,10 +294,18 @@
     "tests/security.php",
     "tests/security-http.cjs",
     "tests/ui-qa.cjs",
-    "tests/preview-icons.php"
+    "tests/preview-icons.php",
+    "public_html/landicy-admin/assets/image-gallery.js",
+    "public_html/landicy-admin/assets/image-gallery.css",
+    "tests/ui-gallery.cjs"
   ],
   "update": [
-    "landicy-private/src/ScriptPreview.php",
+    "public_html/landicy-admin/assets/image-gallery.js",
+    "public_html/landicy-admin/assets/image-gallery.css",
+    "landicy-private/src/Views.php",
+    "public_html/landicy-admin/assets/editor-ux.js",
+    "public_html/landicy-admin/assets/imported-editor.js",
+    "public_html/landicy-admin/index.php",
     "MANIFEST.json"
   ]
 }
