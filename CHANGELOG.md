@@ -1,3 +1,8 @@
+## Vista previa de iconos sin cambio de versión (0.6.8)
+
+- Conserva los glifos Unicode de CSS al serializar la vista previa aislada con JS, evitando mostrar entidades numéricas en lugar de iconos sociales.
+- Regresión de fuentes locales, Unicode, sanitización y guardado importado.
+
 ## QA y usabilidad sin cambio de versión (0.6.8)
 
 - Herramientas móviles con foco de teclado contenido, cierre con Escape y estado accesible coherente al cambiar a escritorio.

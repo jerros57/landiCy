@@ -12,7 +12,8 @@ final class ScriptPreview {
         $x=new \DOMXPath($doc);foreach(iterator_to_array($x->query('//link')) as $link){$name=$assetName($link->getAttribute('href'));if(isset($css[$name])){$style=$doc->createElement('style');$style->textContent=$urls($css[$name]);$link->parentNode->replaceChild($style,$link);}else $link->parentNode->removeChild($link);}
         foreach($x->query('//*') as $node){foreach(['src','poster','data-lcy-light-src','data-lcy-dark-src'] as $attr)if($node->hasAttribute($attr)){$name=$assetName($node->getAttribute($attr));if(isset($assets[$name])){$node->setAttribute($attr,$assets[$name]);if($attr==='src')$node->setAttribute('data-lcy-preview-asset',$name);}}if($node->hasAttribute('style'))$node->setAttribute('style',$urls($node->getAttribute('style')));}
         foreach($x->query('//style') as $style)$style->textContent=$urls($style->textContent);
-        foreach(iterator_to_array($doc->childNodes) as $n)if($n->nodeType===XML_PI_NODE)$doc->removeChild($n);return (string)$doc->saveHTML();
+        foreach(iterator_to_array($doc->childNodes) as $n)if($n->nodeType===XML_PI_NODE)$doc->removeChild($n);// Serialize the element as UTF-8: whole-document HTML serialization turns CSS private-use glyphs into literal entity text.
+        return '<!doctype html>'.(string)$doc->saveHTML($doc->documentElement);
     }
     public static function scripts(array $manifest,string $path):array {
         $scripts=$manifest['scripts'][$path]??array_values(array_filter($manifest['files']??[],static fn($p)=>str_ends_with($p,'.js')));

@@ -293,13 +293,11 @@
     "landicy-private/src/LoginThrottle.php",
     "tests/security.php",
     "tests/security-http.cjs",
-    "tests/ui-qa.cjs"
+    "tests/ui-qa.cjs",
+    "tests/preview-icons.php"
   ],
   "update": [
-    "landicy-private/src/Views.php",
-    "public_html/landicy-admin/assets/canvas-tools.js",
-    "public_html/landicy-admin/assets/editor-ux.css",
-    "public_html/landicy-admin/assets/editor-ux.js",
+    "landicy-private/src/ScriptPreview.php",
     "MANIFEST.json"
   ]
 }
